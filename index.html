@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sổ tay Đài Loan</title>
+<meta name="theme-color" content="#FBF3F7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Đài Loan">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&family=Noto+Sans+TC:wght@500;700&display=swap">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="rail" id="rail" aria-label="Điều hướng">
+  <button data-view="home" class="on"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>Trang chủ</span></button>
+  <button data-view="plan"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="19" r="2"/><path d="M8 5h7a3.5 3.5 0 0 1 0 7H9a3.5 3.5 0 0 0 0 7h7"/></svg><span>Lịch trình</span></button>
+  <button class="fab" data-action="fab" aria-label="Thêm địa điểm"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button data-view="explore"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l-1 18H8z"/><path d="M6 8h12"/><path d="M14 3l2-2"/><circle cx="10" cy="16" r="1"/><circle cx="13" cy="18" r="1"/><circle cx="13" cy="14" r="1"/></svg><span>Quán</span></button>
+  <button data-action="more" id="moreBtn"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Thêm</span></button>
+</nav>
+
+<div class="shell">
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <span class="seal top-seal" aria-hidden="true">台</span>
+      <div class="brand-text">
+        <h1 id="tripName">Đài Loan</h1>
+        <p id="tripDates" class="muted"></p>
+      </div>
+    </div>
+    <button class="icon-btn" data-action="settings" aria-label="Cài đặt chuyến đi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
+  </div>
+</header>
+
+<main>
+  <!-- TRANG CHỦ -->
+  <section class="view home" id="view-home">
+    <div class="home-head">
+      <h2 class="hello" id="hello">Xin chào</h2>
+      <p class="muted" id="helloSub"></p>
+    </div>
+    <div class="home-grid">
+      <article class="card-soft today" id="featureCard"></article>
+      <article class="wx-card" id="wxCard" data-view="weather" role="button" tabindex="0"></article>
+    </div>
+    <article class="card-soft" id="upcomingCard"></article>
+    <section class="card-soft">
+      <div class="card-title"><h3>Điểm nổi bật</h3></div>
+      <div class="hl-row" id="highlights"></div>
+    </section>
+    <div class="mini-row" id="miniRow"></div>
+  </section>
+
+  <!-- LỊCH TRÌNH -->
+  <section class="view plan" id="view-plan" hidden>
+    <div class="plan-side">
+      <div class="days" id="dayChips"></div>
+      <div id="dayPanel"></div>
+    </div>
+  </section>
+
+  <!-- BẢN ĐỒ -->
+  <section class="view mapview" id="view-map" hidden>
+    <div class="map-top">
+      <div class="days" id="mapChips"></div>
+    </div>
+    <div class="map-frame">
+      <div id="map"></div>
+      <div class="map-tools">
+        <label class="chk"><input type="checkbox" id="showIdeas"> Quán gợi ý</label>
+        <button class="btn sm ghost" data-action="fit">Vừa khung</button>
+      </div>
+      <div class="pick-banner" id="pickBanner" hidden>Chạm vào bản đồ để đặt vị trí <button class="btn sm" data-action="cancel-pick">Huỷ</button></div>
+    </div>
+    <div class="map-legend" id="mapLegend"></div>
+  </section>
+
+  <!-- KHÁM PHÁ -->
+  <section class="view wrap" id="view-explore" hidden>
+    <div class="section-head">
+      <div>
+        <h2>Quán ăn, trà sữa & ý tưởng</h2>
+        <p class="muted">Danh sách để dành. Thêm vào một ngày, app tự chèn vào chỗ hợp lý nhất trên đường đi.</p>
+      </div>
+      <button class="btn" data-action="new-idea">+ Địa điểm mới</button>
+    </div>
+    <div class="filters">
+      <input type="search" id="ideaSearch" placeholder="Tìm tên, món, khu vực…" aria-label="Tìm">
+      <div class="chips" id="catChips"></div>
+      <div class="chips" id="cityChips"></div>
+    </div>
+    <ul class="idea-list" id="ideaList"></ul>
+  </section>
+
+  <!-- THỜI TIẾT -->
+  <section class="view wrap" id="view-weather" hidden>
+    <div class="section-head">
+      <div>
+        <h2>Thời tiết theo ngày</h2>
+        <p class="muted" id="weatherNote"></p>
+      </div>
+      <button class="btn ghost" data-action="refresh-weather">Cập nhật</button>
+    </div>
+    <div class="cards weather" id="weatherList"></div>
+  </section>
+
+  <!-- NGÂN SÁCH -->
+  <section class="view wrap" id="view-budget" hidden>
+    <div class="section-head">
+      <div>
+        <h2>Ngân sách / người</h2>
+        <p class="muted" id="rateNote"></p>
+      </div>
+    </div>
+    <div class="totals" id="budgetTotals"></div>
+    <h3>Chi phí theo ngày <span class="muted small">(vé, ăn uống, di chuyển — tính từ lịch trình)</span></h3>
+    <div class="table-wrap"><table class="tbl" id="dayCosts"></table></div>
+    <h3>Chi phí cố định</h3>
+    <div id="fixedCosts"></div>
+    <button class="btn ghost" data-action="add-cost">+ Thêm khoản</button>
+  </section>
+
+  <!-- CHUẨN BỊ -->
+  <section class="view wrap" id="view-prep" hidden>
+    <div class="prep-grid">
+      <div>
+        <h2>Checklist</h2>
+        <div id="checklist"></div>
+        <form id="addCheck" class="row">
+          <input id="checkText" placeholder="Thêm việc cần làm…" aria-label="Việc cần làm">
+          <button class="btn">Thêm</button>
+        </form>
+      </div>
+      <div class="guide">
+        <h2>Cẩm nang nhanh</h2>
+
+        <details open><summary>Order trà sữa</summary>
+          <div class="tea-card">
+            <div><b>Đường</b>
+              <ul class="kv">
+                <li><span class="zh">全糖</span> 100% · bình thường</li>
+                <li><span class="zh">少糖</span> 70% · ít đường</li>
+                <li><span class="zh">半糖</span> 50% · nửa đường</li>
+                <li><span class="zh">微糖</span> 30% · rất ít</li>
+                <li><span class="zh">無糖</span> 0% · không đường</li>
+              </ul></div>
+            <div><b>Đá</b>
+              <ul class="kv">
+                <li><span class="zh">正常冰</span> đá bình thường</li>
+                <li><span class="zh">少冰</span> ít đá</li>
+                <li><span class="zh">微冰</span> rất ít đá</li>
+                <li><span class="zh">去冰</span> không đá</li>
+                <li><span class="zh">熱</span> nóng</li>
+              </ul></div>
+            <div><b>Topping</b>
+              <ul class="kv">
+                <li><span class="zh">珍珠</span> trân châu nhỏ</li>
+                <li><span class="zh">波霸</span> trân châu to</li>
+                <li><span class="zh">椰果</span> thạch dừa</li>
+                <li><span class="zh">布丁</span> pudding</li>
+                <li><span class="zh">仙草</span> sương sáo</li>
+              </ul></div>
+          </div>
+          <p class="muted small">Ví dụ: <span class="zh">珍珠奶茶，半糖少冰，大杯</span> = trà sữa trân châu, 50% đường, ít đá, ly lớn. Mặc định ở Đài Loan rất ngọt — nên chọn 半糖.</p>
+        </details>
+
+        <details><summary>Nhập cảnh</summary>
+          <ul>
+            <li>Người mang hộ chiếu Việt Nam cần visa, hoặc đăng ký <b>Travel Authorization Certificate</b> online (miễn phí) nếu đang có visa/thẻ cư trú còn hạn của Mỹ, Canada, Anh, Schengen, Úc, NZ, Nhật, Hàn. Kiểm tra điều kiện mới nhất trên trang Bureau of Consular Affairs (BOCA) trước khi đi.</li>
+            <li>Khai <b>Taiwan Arrival Card</b> online trước chuyến bay.</li>
+            <li>Không mang thịt, xúc xích, trứng, trái cây tươi vào Đài Loan — phạt rất nặng (từ NT$200.000).</li>
+          </ul>
+        </details>
+
+        <details><summary>Di chuyển & giá vé</summary>
+          <table class="tbl small">
+            <tr><td>Airport MRT A13 ⇄ A1 Taipei Main</td><td class="num">Taiwan PASS (khứ hồi) · 35–50'</td></tr>
+            <tr><td>THSR 25–27/12</td><td class="num">Taiwan PASS · ghế đã đặt</td></tr>
+            <tr><td>Xe 7329 Chiayi ⇄ Alishan</td><td class="num">Taiwan PASS · khoảng 2,5–3h</td></tr>
+            <tr><td>MRT trong Đài Bắc</td><td class="num">NT$20–65</td></tr>
+            <tr><td>Tàu Shalun ga THSR ⇄ ga Tainan</td><td class="num">khoảng NT$25–30 · 25'</td></tr>
+            <tr><td>Taxi Đài Bắc mở cửa (1,25 km đầu)</td><td class="num">NT$85 · +NT$5/200m</td></tr>
+            <tr><td>Vé khu thắng cảnh Alishan</td><td class="num">NT$150 (có QR 7329) / NT$200</td></tr>
+            <tr><td>Tàu rừng nhánh Zhaoping / Shenmu / Zhushan</td><td class="num">khoảng NT$100–150 · kiểm tra lại</td></tr>
+            <tr><td>Gửi vali ga Taipei Main (lớn / nhỏ)</td><td class="num">NT$70 / NT$30 mỗi ngày</td></tr>
+          </table>
+          <ul>
+            <li>EasyCard dùng cho MRT, bus, tàu TRA, Youbike, 7-Eleven, FamilyMart.</li>
+            <li>Đứng bên <b>phải</b> thang cuốn. Cấm ăn uống, kể cả nước lọc và kẹo cao su trong khu vực soát vé MRT (phạt NT$1.500+).</li>
+            <li>Uber chạy tốt ở Đài Bắc; taxi vàng nên đưa tên chữ Hán (bấm "Đưa tài xế" ở từng điểm).</li>
+          </ul>
+        </details>
+
+        <details><summary>Tiền & mua sắm</summary>
+          <ul>
+            <li>Chợ đêm, quán nhỏ chủ yếu tiền mặt. Rút ATM ở 7-Eleven/ngân hàng bằng thẻ quốc tế.</li>
+            <li>Không cần tip. Nhà hàng lớn thường cộng sẵn 10% phí phục vụ.</li>
+            <li>Hoàn thuế VAT khi mua ≥ NT$2.000 trong một ngày ở cửa hàng có logo TRS — nhớ giữ hoá đơn và hộ chiếu.</li>
+          </ul>
+        </details>
+
+        <details><summary>Khẩn cấp</summary>
+          <table class="tbl small">
+            <tr><td>Cảnh sát</td><td class="num">110</td></tr>
+            <tr><td>Cứu thương / cứu hoả</td><td class="num">119</td></tr>
+            <tr><td>Đường dây du lịch 24/7 (có tiếng Anh)</td><td class="num">0800-011-765</td></tr>
+          </table>
+        </details>
+
+        <details><summary>Câu nói hay dùng</summary>
+          <ul class="kv">
+            <li><span class="zh">謝謝</span> xièxie · cảm ơn</li>
+            <li><span class="zh">多少錢？</span> duōshǎo qián · bao nhiêu tiền?</li>
+            <li><span class="zh">這個</span> zhège · cái này</li>
+            <li><span class="zh">不要辣</span> bú yào là · không cay</li>
+            <li><span class="zh">內用 / 外帶</span> nèiyòng / wàidài · ăn tại chỗ / mang đi</li>
+            <li><span class="zh">廁所在哪裡？</span> cèsuǒ zài nǎlǐ · nhà vệ sinh ở đâu?</li>
+            <li><span class="zh">可以刷卡嗎？</span> kěyǐ shuākǎ ma · quẹt thẻ được không?</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+</div>
+
+<!-- Modal sửa/thêm địa điểm -->
+<dialog id="stopDlg">
+  <form id="stopForm" method="dialog">
+    <div class="dlg-head">
+      <h3 id="stopDlgTitle">Thêm địa điểm</h3>
+      <button type="button" class="icon-btn" data-action="close-dlg" aria-label="Đóng">✕</button>
+    </div>
+    <div class="dlg-body">
+      <label>Tên tiếng Việt<input id="f-name" required placeholder="VD: Trà sữa trân châu đường đen"></label>
+      <label>Tên tiếng Anh <span class="muted small">(tuỳ chọn)</span><input id="f-en" placeholder="Chen San Ding"></label>
+      <label>Tên chữ Hán <span class="muted small">(để đưa tài xế, tuỳ chọn)</span><input id="f-zh" placeholder="陳三鼎"></label>
+      <div class="grid2">
+        <label>Loại<select id="f-cat"></select></label>
+        <label>Thêm vào<select id="f-target"></select></label>
+      </div>
+
+      <fieldset class="loc">
+        <legend>Vị trí</legend>
+        <div class="row">
+          <input id="f-search" placeholder="Tìm theo tên, hoặc dán link Google Maps / toạ độ" aria-label="Tìm vị trí">
+          <button type="button" class="btn sm" data-action="geo-search">Tìm</button>
+        </div>
+        <div id="geoResults" class="geo-results"></div>
+        <div class="row">
+          <span id="f-coords" class="muted small">Chưa có vị trí</span>
+          <button type="button" class="btn sm ghost" data-action="pick-map">Chọn trên bản đồ</button>
+        </div>
+      </fieldset>
+
+      <div class="grid3">
+        <label>Ở lại (phút)<input id="f-dur" type="number" min="0" step="5" value="45"></label>
+        <label>Chi phí NT$/người<input id="f-cost" type="number" min="0" step="10" value="0"></label>
+        <label>Giờ mở cửa<input id="f-hours" placeholder="10:00-22:00"></label>
+      </div>
+      <div class="grid3">
+        <label>Đi tới bằng<select id="f-mode"></select></label>
+        <label>Giờ cố định<input id="f-at" type="time"></label>
+        <label>Insert<select id="f-insert"><option value="smart">Vị trí hợp lý nhất</option><option value="end">Cuối ngày</option></select></label>
+      </div>
+      <label>Link ảnh <span class="muted small">(tuỳ chọn, hiện thay cho icon)</span><input id="f-img" type="url" placeholder="https://…"></label>
+      <label>Ghi chú<textarea id="f-note" rows="3" placeholder="Món nên gọi, mẹo, cảnh báo…"></textarea></label>
+      <p class="err" id="f-err" hidden></p>
+    </div>
+    <div class="dlg-foot">
+      <button type="button" class="btn danger ghost" data-action="delete-stop" id="f-del">Xoá</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn ghost" data-action="close-dlg">Huỷ</button>
+      <button type="submit" class="btn">Lưu</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Modal cài đặt -->
+<dialog id="setDlg">
+  <form id="setForm" method="dialog">
+    <div class="dlg-head"><h3>Chuyến đi</h3><button type="button" class="icon-btn" data-action="close-dlg" aria-label="Đóng">✕</button></div>
+    <div class="dlg-body">
+      <label>Tên chuyến<input id="s-name"></label>
+      <div class="grid3">
+        <label>Ngày đi<input id="s-start" type="date"></label>
+        <label>Số người<input id="s-pax" type="number" min="1" value="2"></label>
+        <label>1 TWD = ? VND<input id="s-rate" type="number" min="1" step="1"></label>
+      </div>
+      <label>Ngân sách mục tiêu / người (VND)<input id="s-target" type="number" min="0" step="100000"></label>
+      <h4>Sao lưu / chuyển máy</h4>
+      <p class="muted small">Dữ liệu lưu trong trình duyệt của máy này. Xuất file để gửi sang điện thoại/laptop khác hoặc cho bạn đi cùng.</p>
+      <div class="row wrap-row">
+        <button type="button" class="btn ghost" data-action="export">Xuất file .json</button>
+        <button type="button" class="btn ghost" data-action="copy-json">Copy JSON</button>
+        <label class="btn ghost file-btn">Nhập file<input type="file" id="importFile" accept=".json,application/json"></label>
+      </div>
+      <textarea id="importText" rows="3" placeholder="…hoặc dán JSON vào đây rồi bấm Nhập JSON"></textarea>
+      <div class="row wrap-row">
+        <button type="button" class="btn ghost" data-action="import-text">Nhập JSON</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn danger ghost" data-action="reset">Khôi phục lịch mẫu</button>
+      </div>
+      <p class="err" id="s-msg" hidden></p>
+    </div>
+    <div class="dlg-foot"><span class="spacer"></span><button type="submit" class="btn">Lưu</button></div>
+  </form>
+</dialog>
+
+<!-- Đưa tài xế -->
+<dialog id="moreDlg">
+  <div class="dlg-head"><h3>Thêm</h3><button type="button" class="icon-btn" data-action="close-dlg" aria-label="Đóng">✕</button></div>
+  <div class="more-grid">
+    <button data-view="map"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span>Bản đồ</span></button>
+    <button data-view="prep"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg><span>Chuẩn bị</span></button>
+    <button data-view="weather"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M1 8h2M3 3l1.4 1.4M13 3l-1.4 1.4"/><path d="M8 20h10a4 4 0 0 0 0-8 5 5 0 0 0-9.6 1.5A3.3 3.3 0 0 0 8 20z"/></svg><span>Thời tiết</span></button>
+    <button data-view="budget"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/><path d="M16 15h2"/><path d="M7 6V4h10v2"/></svg><span>Ngân sách</span></button>
+    <button data-action="settings"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span>Cài đặt</span></button>
+  </div>
+</dialog>
+
+<dialog id="dayDlg" class="day-dlg">
+  <div class="dlg-head"><h3 id="dayPickTitle">Thêm vào ngày nào?</h3><button type="button" class="icon-btn" data-action="close-dlg" aria-label="Đóng">✕</button></div>
+  <div class="dlg-body" id="dayPickList"></div>
+</dialog>
+
+<dialog id="driverDlg" class="driver">
+  <div class="driver-body">
+    <p class="muted small">請帶我去 · Xin chở tôi đến</p>
+    <p class="driver-zh" id="driverZh"></p>
+    <p id="driverVi"></p>
+    <button class="btn" data-action="close-dlg">Đóng</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="vendor/leaflet.js"></script>
+<script src="vendor/Sortable.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
