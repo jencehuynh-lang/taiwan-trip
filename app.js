@@ -604,7 +604,10 @@ function greeting(st) {
   }
   if (st.phase === 'during') {
     const c = computeDay(trip.days[st.idx]), nx = c.rows.find(r => !r.s.done);
-    return [GREET.days[st.idx] || GREET.before[greetPick.b], nx ? `Tiếp theo: ${fmt(nx.arrive)} · ${nx.s.name}` : 'Xong hết hôm nay rồi.'];
+    // Trong chuyến đi: random từ cùng bộ câu, bỏ mấy câu chỉ hợp lúc đang đợi đi
+    const preOnly = /chưa tới ngày đi|tới sớm hơn|chỉ còn mình chưa đi|Tuần này dài|Đơn xin nghỉ phép/;
+    const pool = GREET.before.filter(s => !preOnly.test(s));
+    return [pool[greetPick.b % pool.length], nx ? `Tiếp theo: ${fmt(nx.arrive)} · ${nx.s.name}` : 'Xong hết hôm nay rồi.'];
   }
   const cities = [...new Set(trip.days.map((_, k) => dayCity(k)))];
   return [GREET.after[greetPick.a], `${st.n} ngày · ${cities.join(' · ')}`];
