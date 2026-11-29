@@ -588,6 +588,7 @@ const GREET = {
     'Tuần này dài như một tháng.',
     'Đi bộ 20.000 bước một ngày để có cớ ăn 5 bữa.',
     'Tiền hết có thể kiếm lại, trà sữa Đài Loan thì phải đi mới có.',
+    'Uống trà sữa ở nơi phát minh ra nó, như hành hương vậy.',
   ],
   days: ['Chưa ngủ cũng phải đi.', 'Noel ở Đài Bắc, sang chưa.', 'Hôm nay ăn súp bò thay gà tây.', 'Lên núi. Mặc hết vali vào.', '4:30 sáng. Ai đặt lịch này vậy.', 'Vali nặng, ví nhẹ.'],
   after: ['Hết rồi. Buồn.', 'Đừng ra cân.'],
