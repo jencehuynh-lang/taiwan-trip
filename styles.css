@@ -1,5 +1,5 @@
 /* Layout: cột icon bên trái (desktop) / thanh dưới có nút tròn giữa (điện thoại); nội dung là các thẻ bo tròn trên nền hồng phấn.
-   Màu: hồng 🩷 làm điểm nhấn chính, xanh dương pastel 🩵 làm màu phụ (thời tiết, di chuyển), chữ tím than. Tiêu đề Playfair, nội dung Be Vietnam Pro. */
+   Màu: hồng 🩷 làm điểm nhấn chính, xanh dương pastel 🩵 làm màu phụ (thời tiết, di chuyển), chữ tím than. Chữ: Plus Jakarta Sans. */
 :root {
   --bg: #FBF3F7;
   --surface: #FFFFFF;
@@ -21,8 +21,8 @@
   --bad-bg: #FCE0E4;
   --shadow: 0 1px 2px rgba(80, 40, 70, .05), 0 8px 24px rgba(120, 60, 100, .08);
   --shadow-lg: 0 2px 4px rgba(80, 40, 70, .06), 0 18px 40px rgba(120, 60, 100, .14);
-  --font: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-zh: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
   --r: 18px;
   --r-lg: 26px;
@@ -574,3 +574,6 @@ dialog.driver { width: 100%; max-width: 520px; }
 .more-grid button.on { background: var(--accent-soft); color: var(--accent); }
 .more-grid svg { color: var(--accent); }
 .today { grid-template-columns: minmax(0, 1fr); } .home-grid > *, .home > * { min-width: 0; } .next-list li, .next-list button { min-width: 0; }
+
+/* Plus Jakarta Sans: tiêu đề đậm hơn, khít chữ hơn một chút */
+.hello, .today h2, h2.day-title, .wrap h2 { font-weight: 800; letter-spacing: -0.02em; }
