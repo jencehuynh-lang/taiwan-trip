@@ -866,6 +866,7 @@ function onAction(e) {
     case 'add-cost': trip.budget.push({ id: uid(), label: 'Khoản mới', amount: 0, cur: 'TWD' }); commit(); break;
     case 'del-cost': trip.budget = trip.budget.filter(b => b.id !== id); commit(); break;
     case 'del-check': e.preventDefault(); trip.checklist = trip.checklist.filter(c => c.id !== id); commit(); break;
+    case 'duo-close': closeDuo(); break;
     case 'more': $('#moreDlg').showModal(); break;
     case 'settings': $('#moreDlg').open && $('#moreDlg').close(); openSettings(); break;
     case 'export': {
@@ -923,9 +924,44 @@ $('#setForm').addEventListener('submit', (e) => {
   }, { passive: true });
 })();
 
+// ---------- Popup ảnh Irene & Ngọc ----------
+const DUO_PHOTOS = Array.from({ length: 15 }, (_, i) => `photos/${String(i + 1).padStart(2, '0')}.jpg`);
+const DUO_LINES = {
+  before: ['Irene với Ngọc sắp đi phá Đài Loan.', 'Đài Loan ơi chuẩn bị đi, Irene và Ngọc tới đó.', 'Còn mấy ngày nữa là hai đứa được trốn việc hợp pháp.', 'Hôm nay chưa cãi nhau lần nào, giỏi ghê.'],
+  during: ['Đài Loan ơi chuẩn bị đi, Irene và Ngọc tới đó.', 'Hôm nay chưa cãi nhau lần nào, giỏi ghê.'],
+  after: ['Hôm nay chưa cãi nhau lần nào, giỏi ghê.', 'Irene với Ngọc sắp đi phá Đài Loan.'],
+};
+function pickNoRepeat(list, key) {
+  let last = -1; try { last = +localStorage.getItem(key); } catch (e) {}
+  let i = Math.floor(Math.random() * list.length);
+  if (list.length > 1 && i === last) i = (i + 1) % list.length;
+  try { localStorage.setItem(key, i); } catch (e) {}
+  return list[i];
+}
+function fireConfetti() {
+  if (!window.confetti || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const colors = ['#F28DB2', '#D6517E', '#8ED0F5', '#BFE3F8', '#FFFFFF'];
+  const shot = (x, angle) => confetti({ particleCount: 70, spread: 70, startVelocity: 55, angle, origin: { x, y: 0.95 }, colors, zIndex: 3000, scalar: 1.05 });
+  shot(0.05, 60); shot(0.95, 120);
+  setTimeout(() => { shot(0.15, 70); shot(0.85, 110); }, 350);
+  setTimeout(() => confetti({ particleCount: 90, spread: 120, startVelocity: 35, origin: { x: 0.5, y: 0.35 }, colors, shapes: ['circle', 'square'], zIndex: 3000 }), 700);
+}
+function showDuo() {
+  const st = tripState();
+  $('#duoImg').src = pickNoRepeat(DUO_PHOTOS, KEY + '-duo-photo');
+  $('#duoLine').textContent = pickNoRepeat(DUO_LINES[st.phase] || DUO_LINES.before, KEY + '-duo-line-' + st.phase);
+  $('#duoSub').textContent = st.phase === 'before' ? `Còn ${st.diff} ngày nữa bay` : st.phase === 'during' ? `Ngày ${st.idx + 1} / ${st.n} ở Đài Loan` : 'Chuyến đi đã xong';
+  $('#duoPop').hidden = false;
+  requestAnimationFrame(() => $('#duoPop').classList.add('show'));
+  setTimeout(fireConfetti, 150);
+}
+function closeDuo() { const p = $('#duoPop'); p.classList.remove('show'); setTimeout(() => { p.hidden = true; }, 200); }
+document.getElementById('duoPop').addEventListener('click', (e) => { if (e.target.id === 'duoPop') closeDuo(); });
+
 // ---------- Boot ----------
 try { initMap(); } catch (e) { $('#map').innerHTML = '<p class="empty">Không tải được bản đồ (cần mạng).</p>'; }
 render();
 fetchWeather();
+showDuo();
 window.addEventListener('resize', () => map?.invalidateSize());
 })();

@@ -343,10 +343,23 @@
   </div>
 </dialog>
 
+<div class="duo-pop" id="duoPop" hidden role="dialog" aria-modal="true" aria-labelledby="duoLine">
+  <div class="duo-card">
+    <div class="duo-photo"><img id="duoImg" alt="Irene và Ngọc"></div>
+    <div class="duo-body">
+      <p class="duo-names">Irene <span>&amp;</span> Ngọc</p>
+      <p class="duo-line" id="duoLine"></p>
+      <p class="duo-sub" id="duoSub"></p>
+      <button class="btn duo-go" data-action="duo-close">Đi thôi</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script src="vendor/leaflet.js"></script>
 <script src="vendor/Sortable.min.js"></script>
+<script src="vendor/confetti.browser.js"></script>
 <script src="data.js"></script>
 <script src="app.js"></script>
 </body>
