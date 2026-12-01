@@ -605,8 +605,7 @@ function tripPool() {
 function greeting(st) {
   if (st.phase === 'before') {
     const d0 = trip.days[0], first = d0?.stops[0], date = dayDate(0);
-    const pool = tripPool();
-    return [pool[greetPick.b % pool.length], `Còn ${st.diff} ngày · ${first?.at ? `hạ cánh ${first.at}` : `bắt đầu ${d0?.start || ''}`} ngày ${date.getDate()}/${date.getMonth() + 1}`];
+    return [GREET.before[greetPick.b], `Còn ${st.diff} ngày · ${first?.at ? `hạ cánh ${first.at}` : `bắt đầu ${d0?.start || ''}`} ngày ${date.getDate()}/${date.getMonth() + 1}`];
   }
   if (st.phase === 'during') {
     const c = computeDay(trip.days[st.idx]), nx = c.rows.find(r => !r.s.done);
@@ -980,7 +979,8 @@ function startCountdown() {
 function showDuo() {
   const st = tripState();
   $('#duoImg').src = pickNoRepeat(DUO_PHOTOS, KEY + '-duo-photo');
-  $('#duoLine').textContent = pickNoRepeat(st.phase === 'after' ? DUO_LINES.after : DUO_LINES.during, KEY + '-duo-line-' + st.phase);
+  const duoAll = [...new Set([...DUO_LINES.before, ...DUO_LINES.during])];
+  $('#duoLine').textContent = pickNoRepeat(st.phase === 'after' ? DUO_LINES.after : st.phase === 'during' ? DUO_LINES.during : duoAll, KEY + '-duo-line-' + st.phase);
   $('#duoPop').hidden = false;
   startCountdown();
   requestAnimationFrame(() => $('#duoPop').classList.add('show'));
