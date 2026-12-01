@@ -597,16 +597,20 @@ const GREET = {
   after: ['Hết rồi. Buồn.', 'Đừng ra cân.'],
 };
 const greetPick = { b: Math.floor(Math.random() * GREET.before.length), a: Math.floor(Math.random() * GREET.after.length) };
+// Bộ câu dùng cả trước và trong chuyến đi (bỏ mấy câu chỉ hợp lúc đang đợi đi)
+function tripPool() {
+  const preOnly = /chưa tới ngày đi|tới sớm hơn|chỉ còn mình chưa đi|Tuần này dài|Đơn xin nghỉ phép/;
+  return GREET.before.filter(s => !preOnly.test(s));
+}
 function greeting(st) {
   if (st.phase === 'before') {
     const d0 = trip.days[0], first = d0?.stops[0], date = dayDate(0);
-    return [GREET.before[greetPick.b], `Còn ${st.diff} ngày · ${first?.at ? `hạ cánh ${first.at}` : `bắt đầu ${d0?.start || ''}`} ngày ${date.getDate()}/${date.getMonth() + 1}`];
+    const pool = tripPool();
+    return [pool[greetPick.b % pool.length], `Còn ${st.diff} ngày · ${first?.at ? `hạ cánh ${first.at}` : `bắt đầu ${d0?.start || ''}`} ngày ${date.getDate()}/${date.getMonth() + 1}`];
   }
   if (st.phase === 'during') {
     const c = computeDay(trip.days[st.idx]), nx = c.rows.find(r => !r.s.done);
-    // Trong chuyến đi: random từ cùng bộ câu, bỏ mấy câu chỉ hợp lúc đang đợi đi
-    const preOnly = /chưa tới ngày đi|tới sớm hơn|chỉ còn mình chưa đi|Tuần này dài|Đơn xin nghỉ phép/;
-    const pool = GREET.before.filter(s => !preOnly.test(s));
+    const pool = tripPool();
     return [pool[greetPick.b % pool.length], nx ? `Tiếp theo: ${fmt(nx.arrive)} · ${nx.s.name}` : 'Xong hết hôm nay rồi.'];
   }
   const cities = [...new Set(trip.days.map((_, k) => dayCity(k)))];
@@ -976,7 +980,7 @@ function startCountdown() {
 function showDuo() {
   const st = tripState();
   $('#duoImg').src = pickNoRepeat(DUO_PHOTOS, KEY + '-duo-photo');
-  $('#duoLine').textContent = pickNoRepeat(DUO_LINES[st.phase] || DUO_LINES.before, KEY + '-duo-line-' + st.phase);
+  $('#duoLine').textContent = pickNoRepeat(st.phase === 'after' ? DUO_LINES.after : DUO_LINES.during, KEY + '-duo-line-' + st.phase);
   $('#duoPop').hidden = false;
   startCountdown();
   requestAnimationFrame(() => $('#duoPop').classList.add('show'));
