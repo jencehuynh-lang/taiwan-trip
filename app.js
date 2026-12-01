@@ -925,10 +925,12 @@ $('#setForm').addEventListener('submit', (e) => {
 })();
 
 // ---------- Popup ảnh Irene & Ngọc ----------
-const DUO_PHOTOS = Array.from({ length: 15 }, (_, i) => `photos/${String(i + 1).padStart(2, '0')}.jpg`);
+const DUO_PHOTOS = Array.from({ length: 27 }, (_, i) => `photos/${String(i + 1).padStart(2, '0')}.jpg`);
 const DUO_LINES = {
-  before: ['Irene với Ngọc sắp đi phá Đài Loan.', 'Đài Loan ơi chuẩn bị đi, Irene và Ngọc tới đó.', 'Còn mấy ngày nữa là hai đứa được trốn việc hợp pháp.', 'Hôm nay chưa cãi nhau lần nào, giỏi ghê.'],
-  during: ['Đài Loan ơi chuẩn bị đi, Irene và Ngọc tới đó.', 'Hôm nay chưa cãi nhau lần nào, giỏi ghê.'],
+  before: ['Irene với Ngọc sắp đi phá Đài Loan.', 'Đài Loan ơi chuẩn bị đi, Irene và Ngọc tới đó.', 'Còn mấy ngày nữa là hai đứa được trốn việc hợp pháp.', 'Hôm nay chưa cãi nhau lần nào, giỏi ghê.',
+    'Irene giữ hộ chiếu, Ngọc giữ trà sữa. Ai làm mất là biết tay.', 'Hai đứa này đi đâu cũng phải có ly nước trên tay.', 'Irene với Ngọc: chuyên gia selfie, nghiệp dư soạn vali.',
+    'Kế hoạch của hai đứa: ăn, uống, chụp ảnh, lặp lại.', 'Đài Loan chưa biết sắp gặp hai đứa nào đâu.', 'Lè lưỡi chụp ảnh ở Việt Nam đủ rồi, qua Đài Loan lè tiếp.', 'Irene với Ngọc, combo ăn sạch chợ đêm.'],
+  during: ['Đài Loan ơi chuẩn bị đi, Irene và Ngọc tới đó.', 'Hôm nay chưa cãi nhau lần nào, giỏi ghê.', 'Selfie hôm nay chụp chưa? Chưa thì chụp liền.', 'Hai đứa này đi đâu cũng phải có ly nước trên tay.', 'Kế hoạch của hai đứa: ăn, uống, chụp ảnh, lặp lại.', 'Irene với Ngọc, combo ăn sạch chợ đêm.'],
   after: ['Hôm nay chưa cãi nhau lần nào, giỏi ghê.', 'Irene với Ngọc sắp đi phá Đài Loan.'],
 };
 function pickNoRepeat(list, key) {
@@ -946,16 +948,41 @@ function fireConfetti() {
   setTimeout(() => { shot(0.15, 70); shot(0.85, 110); }, 350);
   setTimeout(() => confetti({ particleCount: 90, spread: 120, startVelocity: 35, origin: { x: 0.5, y: 0.35 }, colors, shapes: ['circle', 'square'], zIndex: 3000 }), 700);
 }
+// Đồng hồ đếm ngược (giờ Đài Loan, UTC+8): trước chuyến đi tới lúc hạ cánh, trong chuyến đi tới chuyến bay về
+let duoTimer = null;
+function tripMoment(dayIdx, which) {
+  const d = trip.days[dayIdx]; if (!d) return null;
+  const s = which === 'first' ? d.stops.find(x => x.at) : [...d.stops].reverse().find(x => x.at);
+  const hm = s?.at || (which === 'first' ? d.start : '23:59');
+  return new Date(`${iso(dayDate(dayIdx))}T${hm}:00+08:00`);
+}
+function startCountdown() {
+  clearInterval(duoTimer);
+  const box = $('#duoClock'), lbl = $('#duoClockLabel');
+  const start = tripMoment(0, 'first'), end = tripMoment(trip.days.length - 1, 'last');
+  const tick = () => {
+    const now = Date.now();
+    let target, label;
+    if (start && now < start) { target = start; label = 'Đếm ngược tới lúc hạ cánh Đài Bắc'; }
+    else if (end && now < end) { target = end; label = 'Thời gian còn lại ở Đài Loan'; }
+    else { box.parentElement.hidden = true; clearInterval(duoTimer); return; }
+    box.parentElement.hidden = false; lbl.textContent = label;
+    let s = Math.max(0, Math.floor((target - now) / 1000));
+    const v = [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60];
+    box.innerHTML = ['ngày', 'giờ', 'phút', 'giây'].map((u, i) => `<div><b>${String(v[i]).padStart(2, '0')}</b><span>${u}</span></div>`).join('');
+  };
+  tick(); duoTimer = setInterval(tick, 1000);
+}
 function showDuo() {
   const st = tripState();
   $('#duoImg').src = pickNoRepeat(DUO_PHOTOS, KEY + '-duo-photo');
   $('#duoLine').textContent = pickNoRepeat(DUO_LINES[st.phase] || DUO_LINES.before, KEY + '-duo-line-' + st.phase);
-  $('#duoSub').textContent = st.phase === 'before' ? `Còn ${st.diff} ngày nữa bay` : st.phase === 'during' ? `Ngày ${st.idx + 1} / ${st.n} ở Đài Loan` : 'Chuyến đi đã xong';
   $('#duoPop').hidden = false;
+  startCountdown();
   requestAnimationFrame(() => $('#duoPop').classList.add('show'));
   setTimeout(fireConfetti, 150);
 }
-function closeDuo() { const p = $('#duoPop'); p.classList.remove('show'); setTimeout(() => { p.hidden = true; }, 200); }
+function closeDuo() { clearInterval(duoTimer); const p = $('#duoPop'); p.classList.remove('show'); setTimeout(() => { p.hidden = true; }, 200); }
 document.getElementById('duoPop').addEventListener('click', (e) => { if (e.target.id === 'duoPop') closeDuo(); });
 
 // ---------- Boot ----------
