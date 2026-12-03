@@ -1,26 +1,26 @@
-/* Layout: cột icon bên trái (desktop) / thanh dưới có nút tròn giữa (điện thoại); nội dung là các thẻ bo tròn trên nền hồng phấn.
-   Màu: hồng 🩷 làm điểm nhấn chính, xanh dương pastel 🩵 làm màu phụ (thời tiết, di chuyển), chữ tím than. Chữ: Plus Jakarta Sans. */
+/* Layout: thanh dưới có nút tròn giữa (điện thoại); nội dung là các thẻ bo tròn trên nền xanh ngọc rất nhạt.
+   Màu: Aqua Splash (PANTONE 14-4812, #85CED1) cho nền nhấn, khung và mảng chuyển màu; xanh ngọc đậm cùng họ (#23797D) cho nút và chữ nhấn để đủ tương phản. Chữ: Plus Jakarta Sans. */
 :root {
-  --bg: #FBF3F7;
+  --bg: #F0F9F9;
   --surface: #FFFFFF;
-  --surface-2: #F6E9F0;
-  --ink: #2B2440;
-  --muted: #7A7290;
-  --line: #EEDDE7;
-  --accent: #D6517E;
-  --accent-2: #F28DB2;
+  --surface-2: #E2F2F2;
+  --ink: #1D3436;
+  --muted: #5E7B7D;
+  --line: #D2E9E9;
+  --accent: #23797D;
+  --accent-2: #85CED1;
   --accent-ink: #FFFFFF;
-  --accent-soft: #FCE3EE;
-  --blue: #8ED0F5;
-  --blue-deep: #2F7FB5;
-  --blue-soft: #E2F3FD;
-  --seal: #E5799F;
+  --accent-soft: #DDF2F3;
+  --blue: #85CED1;
+  --blue-deep: #1F6E86;
+  --blue-soft: #E6F5F6;
+  --seal: #4FB3B7;
   --warn: #A85A00;
   --warn-bg: #FDEFD9;
   --bad: #C23A4E;
   --bad-bg: #FCE0E4;
-  --shadow: 0 1px 2px rgba(80, 40, 70, .05), 0 8px 24px rgba(120, 60, 100, .08);
-  --shadow-lg: 0 2px 4px rgba(80, 40, 70, .06), 0 18px 40px rgba(120, 60, 100, .14);
+  --shadow: 0 1px 2px rgba(20, 70, 75, .05), 0 8px 24px rgba(30, 90, 95, .09);
+  --shadow-lg: 0 2px 4px rgba(20, 70, 75, .06), 0 18px 40px rgba(30, 90, 95, .15);
   --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-zh: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
@@ -32,17 +32,17 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #1A1520; --surface: #241D2B; --surface-2: #2F2637; --ink: #F3ECF4; --muted: #ADA2B8; --line: #3A3043;
-    --accent: #F28DB2; --accent-2: #F7A8C8; --accent-ink: #2B1020; --accent-soft: #3D2433; --blue: #8ED0F5; --blue-deep: #8ED0F5; --blue-soft: #1F3140;
-    --seal: #F28DB2; --warn: #F2B266; --warn-bg: #3A2A14; --bad: #F28B95; --bad-bg: #3C1C22;
+    --bg: #0E1A1B; --surface: #152526; --surface-2: #1D3133; --ink: #E6F3F3; --muted: #94B0B1; --line: #2A4042;
+    --accent: #85CED1; --accent-2: #85CED1; --accent-ink: #08282A; --accent-soft: #1A3A3C; --blue: #85CED1; --blue-deep: #9ED9DC; --blue-soft: #17323A;
+    --seal: #85CED1; --warn: #F2B266; --warn-bg: #3A2A14; --bad: #F28B95; --bad-bg: #3C1C22;
     --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25); --shadow-lg: 0 2px 4px rgba(0,0,0,.3), 0 18px 40px rgba(0,0,0,.35);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #1A1520; --surface: #241D2B; --surface-2: #2F2637; --ink: #F3ECF4; --muted: #ADA2B8; --line: #3A3043;
-  --accent: #F28DB2; --accent-2: #F7A8C8; --accent-ink: #2B1020; --accent-soft: #3D2433; --blue: #8ED0F5; --blue-deep: #8ED0F5; --blue-soft: #1F3140;
-  --seal: #F28DB2; --warn: #F2B266; --warn-bg: #3A2A14; --bad: #F28B95; --bad-bg: #3C1C22;
+  --bg: #0E1A1B; --surface: #152526; --surface-2: #1D3133; --ink: #E6F3F3; --muted: #94B0B1; --line: #2A4042;
+  --accent: #85CED1; --accent-2: #85CED1; --accent-ink: #08282A; --accent-soft: #1A3A3C; --blue: #85CED1; --blue-deep: #9ED9DC; --blue-soft: #17323A;
+  --seal: #85CED1; --warn: #F2B266; --warn-bg: #3A2A14; --bad: #F28B95; --bad-bg: #3C1C22;
   --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25); --shadow-lg: 0 2px 4px rgba(0,0,0,.3), 0 18px 40px rgba(0,0,0,.35);
   color-scheme: dark;
 }
@@ -509,9 +509,9 @@ dialog.driver { width: min(640px, calc(100vw - 24px)); }
 .wx-tip-home { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.2); font-size: .85rem; opacity: .92; }
 
 /* ===== Hồng & xanh pastel ===== */
-.wx-card { background: linear-gradient(140deg, var(--blue) 0%, #BFE3F8 45%, var(--accent-2) 100%); color: #2B2440; }
+.wx-card { background: linear-gradient(140deg, #A9DEE0 0%, var(--accent-2) 50%, #5FB8BC 100%); color: #12302F; }
 .wx-strip div.on { background: rgba(255, 255, 255, .55); }
-.wx-tip-home { border-top-color: rgba(43, 36, 64, .15); }
+.wx-tip-home { border-top-color: rgba(18, 48, 47, .18); }
 .total.grand { background: linear-gradient(140deg, var(--accent-2), var(--accent)); }
 .rail button.on { box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 35%, transparent); }
 .leg-body { color: var(--blue-deep); }
@@ -580,9 +580,9 @@ dialog.driver { width: 100%; max-width: 520px; }
 
 /* ===== Popup ảnh Irene & Ngọc ===== */
 .duo-pop { position: fixed; inset: 0; z-index: 2500; display: grid; place-items: center; padding: 24px max(20px, env(safe-area-inset-right, 0px)) calc(24px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));
-  background: rgba(43, 36, 64, .45); backdrop-filter: blur(4px); opacity: 0; transition: opacity .2s; }
+  background: rgba(14, 40, 42, .45); backdrop-filter: blur(4px); opacity: 0; transition: opacity .2s; }
 .duo-pop.show { opacity: 1; }
-.duo-card { width: min(360px, 100%); background: var(--surface); border-radius: 28px; overflow: hidden; box-shadow: 0 24px 60px rgba(60, 20, 50, .35);
+.duo-card { width: min(360px, 100%); background: var(--surface); border-radius: 28px; overflow: hidden; box-shadow: 0 24px 60px rgba(14, 50, 52, .35);
   transform: scale(.85) rotate(-2deg); transition: transform .35s cubic-bezier(.2, 1.4, .4, 1); }
 .duo-pop.show .duo-card { transform: none; }
 .duo-photo { padding: 12px 12px 0; }

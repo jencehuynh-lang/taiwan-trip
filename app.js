@@ -958,7 +958,7 @@ function pickNoRepeat(list, key) {
 }
 function fireConfetti() {
   if (!window.confetti || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const colors = ['#F28DB2', '#D6517E', '#8ED0F5', '#BFE3F8', '#FFFFFF'];
+  const colors = ['#85CED1', '#4FB3B7', '#23797D', '#C9ECEE', '#FFFFFF'];
   const shot = (x, angle) => confetti({ particleCount: 70, spread: 70, startVelocity: 55, angle, origin: { x, y: 0.95 }, colors, zIndex: 3000, scalar: 1.05 });
   shot(0.05, 60); shot(0.95, 120);
   setTimeout(() => { shot(0.15, 70); shot(0.85, 110); }, 350);
