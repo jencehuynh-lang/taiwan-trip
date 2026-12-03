@@ -28,7 +28,7 @@ window.CITIES = {
 
 window.SAMPLE_TRIP = {
  "version": 2,
- "dataVersion": "taiwan-plan-sheet-2026-12c",
+ "dataVersion": "taiwan-plan-sheet-2026-12d",
  "name": "Đài Loan 23–28/12",
  "startDate": "2026-12-23",
  "rate": 830,
@@ -66,17 +66,46 @@ window.SAMPLE_TRIP = {
      "dur": 15
     },
     {
-     "name": "Ăn sáng kiểu Đài quanh Tây Môn Đình",
-     "en": "Taiwanese breakfast – Ximending",
-     "zh": "西門町 早餐店",
+     "name": "Cơm thịt kho & bánh chén Nhất Giáp Tý",
+     "en": "Yi Jia Zi – braised pork rice & wa gui (Michelin Bib)",
+     "zh": "一甲子餐飲 (康定路79號)",
      "cat": "food",
-     "lat": 25.0436,
-     "lng": 121.5072,
-     "cost": 100,
+     "lat": 25.0386,
+     "lng": 121.5017,
+     "cost": 120,
      "mode": "walk",
-     "note": "Sữa đậu nành 豆漿, bánh quẩy 油條, trứng cuộn 蛋餅. Sáng còn trống tới khoảng 12:00: nghỉ ở sảnh khách sạn, hoặc ghé chùa Long Sơn 龍山寺 (1 ga MRT). Đêm trước bay, nên nghỉ lấy sức.",
+     "hours": "09:00-19:00",
+     "note": "Irene chọn. Ăn sáng: 祖師廟焢肉飯 (cơm thịt ba chỉ kho) + 碗粿 (bánh chén Ma Đậu, thường hết trước 14:00). Michelin Bib Gourmand. Chỉ nhận tiền mặt, nghỉ Chủ nhật.",
+     "legMin": 15,
+     "dur": 40
+    },
+    {
+     "name": "Chùa Long Sơn",
+     "en": "Longshan Temple",
+     "zh": "艋舺龍山寺",
+     "cat": "sight",
+     "lat": 25.0372,
+     "lng": 121.4999,
+     "cost": 0,
+     "mode": "walk",
+     "hours": "06:00-22:00",
+     "note": "Miễn phí. Ghé trên đường sang phố Hoa Tây.",
+     "legMin": 10,
+     "dur": 30
+    },
+    {
+     "name": "Cơm thịt kho Tiểu Vương + bánh bao kẹp Nguyên Phương",
+     "en": "Hsiao Wang braised pork rice & Yuan Fang gua bao – Huaxi St",
+     "zh": "小王煮瓜 (華西街17-4號) · 源芳刈包 (華西街17-2號)",
+     "cat": "food",
+     "lat": 25.0374,
+     "lng": 121.4993,
+     "cost": 150,
+     "mode": "walk",
+     "hours": "09:00-20:00",
+     "note": "Irene chọn. Ăn vặt chia nhau cho đỡ no: 小王煮瓜 cơm thịt kho (滷肉飯) + canh dưa (Michelin Bib, nghỉ thứ Ba); 源芳刈包 ngay cạnh, bánh bao kẹp thịt ba chỉ. Xong đi MRT Longshan Temple → Taipei Main (2 ga) ra Cổng Đông 3.",
      "legMin": 5,
-     "dur": 160
+     "dur": 55
     },
     {
      "name": "Tập trung tour: ga Taipei Main, Cổng Đông 3",
@@ -89,7 +118,7 @@ window.SAMPLE_TRIP = {
      "mode": "metro",
      "note": "KKday Gói A (tour đêm), khởi hành 12:30. Có mặt trước 10–15 phút, đến muộn không đổi lịch, không hoàn tiền. Gặp trưởng đoàn mặc áo ghi lê KKday hoặc cầm biển KKday, cạnh FamilyMart ở cửa East 3 (phía quầy vé THSR). Tour ghép đoàn, xe 5 chỗ / 9 chỗ / xe du lịch tuỳ số khách. MRT Ximen → Taipei Main 1 ga.",
      "at": "12:15",
-     "legMin": 15,
+     "legMin": 25,
      "dur": 15
     },
     {
@@ -230,21 +259,33 @@ window.SAMPLE_TRIP = {
      "hours": "09:00-18:00",
      "note": "Miễn phí. Đổi gác mỗi giờ đúng.",
      "legMin": 15,
-     "dur": 105
+     "dur": 110
     },
     {
-     "name": "Ăn trưa Din Tai Fung (hoặc mì bò)",
-     "en": "Din Tai Fung – Xinyi",
-     "zh": "鼎泰豐 信義店",
+     "name": "Tiểu long bao mướp Thịnh Viên",
+     "en": "Shengyuan – loofah xiao long bao",
+     "zh": "盛園絲瓜小籠湯包 (杭州南路二段25巷1號)",
      "cat": "food",
-     "lat": 25.0336,
-     "lng": 121.5302,
-     "cost": 400,
-     "mode": "metro",
-     "hours": "10:00-21:00",
-     "note": "Đông, lấy số sớm rồi dạo phố Vĩnh Khang 永康街.",
-     "legMin": 15,
-     "dur": 100
+     "lat": 25.0327,
+     "lng": 121.5236,
+     "cost": 350,
+     "mode": "walk",
+     "note": "Irene chọn, thay Din Tai Fung. Gọi 絲瓜小籠湯包 (tiểu long bao mướp). Hay phải xếp hàng, tới đúng giờ hoặc gọi đặt bàn. Đi bộ 10 phút từ Đài tưởng niệm.",
+     "legMin": 10,
+     "dur": 60
+    },
+    {
+     "name": "Bánh hành Thiên Tân (ăn vặt)",
+     "en": "Tianjin Onion Pancake – Yongkang St",
+     "zh": "天津蔥抓餅 (永康街6巷1號)",
+     "cat": "food",
+     "lat": 25.0334,
+     "lng": 121.5296,
+     "cost": 50,
+     "mode": "walk",
+     "note": "Irene chọn. Gọi thêm trứng (加蛋). Hay xếp hàng nhưng ra nhanh. Xong đi MRT Dongmen → Taipei 101.",
+     "legMin": 10,
+     "dur": 30
     },
     {
      "name": "Đài quan sát Taipei 101",
@@ -275,6 +316,20 @@ window.SAMPLE_TRIP = {
      "dur": 70
     },
     {
+     "name": "Mì tuyến lòng heo Lạc Nghiệp (ăn vặt)",
+     "en": "Leye Rice Noodles – braised intestine",
+     "zh": "樂業麵線 (樂業街136號)",
+     "cat": "food",
+     "lat": 25.0232,
+     "lng": 121.5523,
+     "cost": 75,
+     "mode": "taxi",
+     "hours": "09:00-19:00",
+     "note": "Irene chọn. Một trong 4 quán mì tuyến nổi tiếng Đài Bắc: lòng heo kho + hàu. Bát nhỏ khoảng NT$70. Đóng cửa 19:00, nghỉ Chủ nhật. Taxi từ núi Voi khoảng 10 phút.",
+     "legMin": 15,
+     "dur": 35
+    },
+    {
      "name": "Đèn Giáng sinh khu Tín Nghĩa",
      "en": "Xinyi Christmas lights – Shin Kong Mitsukoshi A11",
      "zh": "信義區 聖誕 新光三越A11",
@@ -282,10 +337,10 @@ window.SAMPLE_TRIP = {
      "lat": 25.0362,
      "lng": 121.5668,
      "cost": 0,
-     "mode": "walk",
+     "mode": "taxi",
      "note": "Theo lịch 2025: đường Songzhi → Shin Kong Mitsukoshi A4 → cây thông 20m ở A11 (show ánh sáng và tuyết, đêm 24/12 tới nửa đêm) → Bellavita → quảng trường Toà Thị chính → Uni-President Hankyu. Khoảng 2–3 km, kết thúc ở MRT Taipei City Hall. Lịch 2026 chưa công bố.",
-     "legMin": 20,
-     "dur": 125
+     "legMin": 15,
+     "dur": 80
     },
     {
      "name": "Chợ đêm Nhiêu Hà",
@@ -374,18 +429,18 @@ window.SAMPLE_TRIP = {
      "dur": 5
     },
     {
-     "name": "Ăn trưa: súp bò tươi + mì Đam Tử",
-     "en": "Tainan beef soup & Danzai noodles",
-     "zh": "牛肉湯・擔仔麵",
+     "name": "Mì ý A Long (ăn trưa)",
+     "en": "A-Long Yi Mian",
+     "zh": "阿龍意麵 (府前路一段60號)",
      "cat": "food",
-     "lat": 22.993,
-     "lng": 120.199,
-     "cost": 250,
+     "lat": 22.9897,
+     "lng": 120.2005,
+     "cost": 120,
      "mode": "train",
      "legCost": 30,
-     "note": "Tàu Shalun (TRA) ga THSR → ga Tainan khoảng 25 phút, quẹt EasyCard.",
-     "legMin": 29,
-     "dur": 50
+     "note": "Irene chọn. Mì ý (意麵) đặc sản Tainan, có 3 loại sợi: thường, rau bina, ngưu bàng. Mở từ 10:30. Gần Khổng Miếu. Tàu Shalun ga THSR → ga Tainan khoảng 25 phút, rồi taxi 7 phút.",
+     "legMin": 34,
+     "dur": 45
     },
     {
      "name": "Khổng Miếu Đài Nam",
@@ -443,17 +498,31 @@ window.SAMPLE_TRIP = {
      "dur": 30
     },
     {
-     "name": "Cây thông 30m Tainan Place + ăn tối",
-     "en": "Shin Kong Mitsukoshi Tainan Place",
+     "name": "Cây thông 30m Tainan Place",
+     "en": "Shin Kong Mitsukoshi Tainan Place – Christmas tree",
      "zh": "新光三越 台南新天地",
-     "cat": "food",
+     "cat": "sight",
      "lat": 22.9866,
      "lng": 120.198,
-     "cost": 300,
+     "cost": 0,
      "mode": "taxi",
-     "note": "Năm 2025 có cây thông đèn 30m trên mặt tiền, show tuyết rơi mỗi giờ ngày 24–25/12. Ăn vặt khu Haian 海安路, Guohua 國華街. Thay cho chợ đêm Dadong vì xa trung tâm.",
+     "note": "Năm 2025 có cây thông đèn 30m trên mặt tiền, show tuyết rơi mỗi giờ ngày 24–25/12.",
      "legMin": 15,
-     "dur": 105
+     "dur": 30
+    },
+    {
+     "name": "Lẩu bò tươi Hồng Ngưu (ăn tối)",
+     "en": "Hong Niu fresh beef hot pot",
+     "zh": "鴻牛溫體牛肉鍋 (西門路一段593號)",
+     "cat": "food",
+     "lat": 22.9858,
+     "lng": 120.1992,
+     "cost": 450,
+     "mode": "walk",
+     "hours": "17:00-00:00",
+     "note": "Irene chọn. Bò tươi trong ngày từ chợ Thiện Hóa, nước lẩu hầm xương 24 tiếng (đáy nồi khoảng NT$100, thêm nước miễn phí). Món nổi tiếng: đuôi bò. Nghỉ thứ Hai. Ngay cạnh Tainan Place.",
+     "legMin": 5,
+     "dur": 70
     },
     {
      "name": "Khách sạn Royal Group Motel (đêm 3)",
@@ -791,14 +860,15 @@ window.SAMPLE_TRIP = {
      "dur": 58
     },
     {
-     "name": "Ăn tối quanh ga Bản Kiều",
-     "en": "Dinner – Banqiao Station area",
-     "zh": "板橋車站",
+     "name": "Sủi cảo áp chảo Bát Phương (ăn tối)",
+     "en": "Bafang Dumpling – near Xinpu / Banqiao",
+     "zh": "八方雲集",
      "cat": "food",
-     "lat": 25.0143,
-     "lng": 121.4637,
-     "cost": 350,
+     "lat": 25.0236,
+     "lng": 121.4685,
+     "cost": 150,
      "mode": "walk",
+     "note": "Irene chọn. Chuỗi sủi cảo áp chảo (鍋貼) và há cảo giá rẻ, sữa đậu nành ngon. Có nhiều chi nhánh quanh Xinpu và ga Bản Kiều, mở Google Maps tìm 八方雲集 gần nhất. Hợp sau một ngày đi tàu xe dài.",
      "legMin": 12,
      "dur": 108
     },
@@ -844,19 +914,20 @@ window.SAMPLE_TRIP = {
      "hours": "09:00-19:00",
      "note": "MRT Beimen. Đồ khô, trà, quà.",
      "legMin": 30,
-     "dur": 140
+     "dur": 125
     },
     {
-     "name": "Ăn trưa khu Đại Đạo Trình",
-     "en": "Lunch – Dadaocheng",
-     "zh": "大稻埕",
+     "name": "Mì thuyền Thái Hảo Cật (ăn trưa)",
+     "en": "Tai Hao Chi Thai boat noodles – Gongguan",
+     "zh": "泰好吃泰國船麵 (汀州路三段104巷9號)",
      "cat": "food",
-     "lat": 25.057,
-     "lng": 121.5095,
-     "cost": 300,
-     "mode": "walk",
-     "legMin": 10,
-     "dur": 75
+     "lat": 25.0128,
+     "lng": 121.53,
+     "cost": 180,
+     "mode": "metro",
+     "note": "Irene chọn. Mì thuyền Thái đậm vị, chua cay mặn chuẩn Thái, chủ quán người Chiang Rai. Quán nhỏ, ít chỗ. MRT xanh lá Beimen → Taipower Building (cùng tuyến), đi bộ khoảng 8 phút.",
+     "legMin": 25,
+     "dur": 70
     },
     {
      "name": "Mua quà: bánh dứa, trà",
@@ -868,7 +939,7 @@ window.SAMPLE_TRIP = {
      "cost": 0,
      "mode": "metro",
      "note": "Tự điền ngân sách quà. Gợi ý: bánh dứa Chia Te 佳德, SunnyHills 微熱山丘, trà Ten Ren 天仁茗茶.",
-     "legMin": 15,
+     "legMin": 20,
      "dur": 65
     },
     {
@@ -991,15 +1062,53 @@ window.SAMPLE_TRIP = {
   {
    "name": "Mì bò Vĩnh Khang",
    "en": "Yongkang Beef Noodles",
-   "zh": "永康牛肉麵",
+   "zh": "永康牛肉麵 (金山南路二段31巷17號)",
    "cat": "food",
    "city": "Taipei",
-   "lat": 25.032,
-   "lng": 121.5298,
+   "lat": 25.0322,
+   "lng": 121.5252,
    "cost": 300,
    "dur": 45,
-   "note": "Lựa chọn thay Din Tai Fung trưa 24/12.",
+   "note": "Irene chọn. Gần MRT Dongmen. Chưa xếp vào lịch vì trưa 24/12 đã ăn Thịnh Viên, còn bụng thì ghé.",
    "hours": "11:00-21:00"
+  },
+  {
+   "name": "Din Tai Fung (gốc Tín Nghĩa)",
+   "en": "Din Tai Fung – Xinyi",
+   "zh": "鼎泰豐 信義店",
+   "cat": "food",
+   "city": "Taipei",
+   "lat": 25.0336,
+   "lng": 121.5302,
+   "cost": 400,
+   "dur": 75,
+   "note": "Đã bỏ khỏi trưa 24/12 (thay bằng Thịnh Viên). Muốn ăn thì lấy số sớm.",
+   "hours": "10:00-21:00"
+  },
+  {
+   "name": "Lẩu cay một người (hẻm 6 phố Vĩnh Khang)",
+   "en": "Single-serving spicy hot pot – Yongkang St",
+   "zh": "個人麻辣鍋 (永康街6巷13號)",
+   "cat": "food",
+   "city": "Taipei",
+   "lat": 25.0336,
+   "lng": 121.5293,
+   "cost": 300,
+   "dur": 60,
+   "note": "Irene chọn. Chưa tra ra tên quán, chỉ có địa chỉ. Ngay cạnh bánh hành Thiên Tân. Hợp làm bữa tối hôm trời lạnh."
+  },
+  {
+   "name": "Bánh trứng kiểu miền Nam Lan Tỉnh",
+   "en": "Lan Jing Breakfast – southern dan bing",
+   "zh": "蘭井早餐 (高雄 嫩江街111號)",
+   "cat": "food",
+   "city": "Kaohsiung",
+   "lat": 22.646,
+   "lng": 120.319,
+   "cost": 80,
+   "dur": 30,
+   "note": "Irene chọn. Quán ở Cao Hùng, không nằm trên lộ trình. Sáng 26/12 ở Tainan có thể tìm bánh trứng (蛋餅) kiểu miền Nam thay thế.",
+   "hours": "06:00-12:00"
   },
   {
    "name": "Trà sữa đường đen Hạnh Phúc Đường",

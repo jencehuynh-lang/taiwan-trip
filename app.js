@@ -54,6 +54,19 @@ function migrate(t) {
       t.budget = [...keep.slice(0, 2), ...clone(S.budget.filter(b => /^Tour KKday|^Đêm \d/.test(b.label))), ...keep.slice(2)];
       return 'taiwan-plan-sheet-2026-12c';
     },
+    'taiwan-plan-sheet-2026-12c': () => {          // món Irene chọn: thay ngày 1, 2, 3, 5, 6; giữ tick đã xong
+      [0, 1, 2, 4, 5].forEach(k => {
+        if (!t.days[k] || !S.days[k]) return;
+        const doneNames = new Set(t.days[k].stops.filter(s => s.done).map(s => s.name));
+        t.days[k] = clone(S.days[k]);
+        t.days[k].stops.forEach(s => { if (doneNames.has(s.name)) s.done = true; });
+      });
+      const have = new Set((t.ideas || []).map(s => s.name));
+      S.ideas.filter(s => /Irene chọn|Đã bỏ khỏi trưa 24\/12/.test(s.note || '') && !have.has(s.name)).forEach(s => t.ideas.push(clone(s)));
+      const yk = (t.ideas || []).find(s => s.name === 'Mì bò Vĩnh Khang'), ykS = S.ideas.find(s => s.name === 'Mì bò Vĩnh Khang');
+      if (yk && ykS) Object.assign(yk, { zh: ykS.zh, lat: ykS.lat, lng: ykS.lng, note: ykS.note });
+      return 'taiwan-plan-sheet-2026-12d';
+    },
   };
   let changed = false;
   while (steps[t.dataVersion]) { t.dataVersion = steps[t.dataVersion](); changed = true; }
