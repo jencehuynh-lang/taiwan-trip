@@ -28,7 +28,7 @@ window.CITIES = {
 
 window.SAMPLE_TRIP = {
  "version": 2,
- "dataVersion": "taiwan-plan-sheet-2026-12i",
+ "dataVersion": "taiwan-plan-sheet-2026-12j",
  "name": "Đài Loan 23–28/12",
  "startDate": "2026-12-23",
  "rate": 830,
@@ -2392,6 +2392,18 @@ window.SAMPLE_TRIP = {
    "cost": 250,
    "dur": 45,
    "note": "Cafe. Phố Tam Nguyên số 176, tầng 1, Trung Chính. Hojicha latte ngon, chiffon Earl Grey mật ong không quá ngọt."
+  },
+  {
+   "name": "Hakoniwa Yamamotoya (0km Sơn Vật Sở)",
+   "en": "Hakoniwa Yamamotoya – 0km",
+   "zh": "箱庭 山本屋 0km山物所",
+   "cat": "drink",
+   "city": "Taipei",
+   "lat": 25.0287,
+   "lng": 121.5262,
+   "cost": 300,
+   "dur": 45,
+   "note": "Cafe. Hẻm 203 đường Kim Sơn Nam đoạn 2 số 17, tòa A, Đại An. Nhà gỗ thời Nhật được phục hồi, có vườn, triển lãm, shop đồ lưu niệm và cafe matcha (bánh matcha đậu đỏ). Đi bộ 10 phút từ MRT Dongmen. Gần Thịnh Viên và bánh hành Thiên Tân: hợp ghé trưa/chiều 24/12."
   },
   {
    "name": "Dezato Matcha (đặt qua IG)",
