@@ -67,6 +67,17 @@ function migrate(t) {
       if (yk && ykS) Object.assign(yk, { zh: ykS.zh, lat: ykS.lat, lng: ykS.lng, note: ykS.note });
       return 'taiwan-plan-sheet-2026-12d';
     },
+    'taiwan-plan-sheet-2026-12d': () => {          // quán Ngọc chọn: thay ngày 1, 3, 5, 6; giữ tick đã xong
+      [0, 2, 4, 5].forEach(k => {
+        if (!t.days[k] || !S.days[k]) return;
+        const doneNames = new Set(t.days[k].stops.filter(s => s.done).map(s => s.name));
+        t.days[k] = clone(S.days[k]);
+        t.days[k].stops.forEach(s => { if (doneNames.has(s.name)) s.done = true; });
+      });
+      const have = new Set((t.ideas || []).map(s => s.name));
+      S.ideas.filter(s => /Ngọc chọn/.test(s.note || '') && !have.has(s.name)).forEach(s => t.ideas.push(clone(s)));
+      return 'taiwan-plan-sheet-2026-12e';
+    },
   };
   let changed = false;
   while (steps[t.dataVersion]) { t.dataVersion = steps[t.dataVersion](); changed = true; }

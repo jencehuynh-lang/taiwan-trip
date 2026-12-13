@@ -28,7 +28,7 @@ window.CITIES = {
 
 window.SAMPLE_TRIP = {
  "version": 2,
- "dataVersion": "taiwan-plan-sheet-2026-12d",
+ "dataVersion": "taiwan-plan-sheet-2026-12e",
  "name": "Đài Loan 23–28/12",
  "startDate": "2026-12-23",
  "rate": 830,
@@ -201,7 +201,21 @@ window.SAMPLE_TRIP = {
      "mode": "metro",
      "note": "Trong toà Vạn Niên 萬年大樓, tầng hầm. Sau đó dạo Tây Môn Đình, uống 2 ly trà sữa. Ximending có trang trí Giáng sinh.",
      "legMin": 15,
-     "dur": 80
+     "dur": 50
+    },
+    {
+     "name": "Trứng chiên hàu Viên Hoàn Biên (chợ đêm Ninh Hạ)",
+     "en": "Yuan Huan Pien Oyster Omelette – Ningxia Night Market",
+     "zh": "圓環邊蚵仔煎 (寧夏路46號)",
+     "cat": "food",
+     "lat": 25.0558,
+     "lng": 121.5153,
+     "cost": 120,
+     "mode": "taxi",
+     "hours": "16:30-00:30",
+     "note": "Ngọc chọn. Quán từ 1965, Michelin Bib. Trứng chiên hàu (蚵仔煎) phủ sốt riêng của quán. Ăn khuya chia nhau. Một số nguồn ghi nghỉ thứ Hai, 23/12 là thứ Tư nên không sao.",
+     "legMin": 10,
+     "dur": 35
     },
     {
      "name": "Khách sạn Green World Trung Hoa (đêm 1)",
@@ -211,7 +225,7 @@ window.SAMPLE_TRIP = {
      "lat": 25.0448,
      "lng": 121.5078,
      "cost": 0,
-     "mode": "walk",
+     "mode": "taxi",
      "note": "Đã đặt 2 đêm 23 và 24.",
      "legMin": 10,
      "dur": 0
@@ -398,7 +412,20 @@ window.SAMPLE_TRIP = {
      "hours": "08:00-20:00",
      "note": "Cách ga 1 block về phía đông. Gửi 25 → lấy chiều 27, tính 3 ngày: mỗi người vali lớn NT$70×3 + vali nhỏ NT$30×3 = NT$300. Trả ngày đầu khi gửi. Kiểm tra quầy có mở ngày 25/12. Ăn sáng quanh ga.",
      "legMin": 15,
-     "dur": 61
+     "dur": 30
+    },
+    {
+     "name": "Bánh donut mochi Mister Donut (ga Taipei Main)",
+     "en": "Mister Donut – Taipei Main Station B1 (exit M5)",
+     "zh": "Mister Donut 台北車站 B1 M5",
+     "cat": "food",
+     "lat": 25.0473,
+     "lng": 121.516,
+     "cost": 60,
+     "mode": "walk",
+     "note": "Ngọc chọn. Bánh Pon de Ring (chuỗi viên tròn, vỏ đường, ruột dẻo). Mua mang lên tàu ăn. Tầng B1 gần lối ra M5; còn chi nhánh ở MRT Ximen B1 và Qsquare B1.",
+     "legMin": 10,
+     "dur": 21
     },
     {
      "name": "Lên THSR 821 Taipei → Tainan",
@@ -409,7 +436,7 @@ window.SAMPLE_TRIP = {
      "lng": 121.517,
      "cost": 0,
      "mode": "walk",
-     "note": "ĐÃ ĐẶT. Tàu 821, 11:11 → 13:11, toa 2 ghế 19A. Qua cổng có nhân viên, đưa hộ chiếu + vé pass giấy. Mua đồ ăn nhẹ ở ga.",
+     "note": "ĐÃ ĐẶT. Tàu 821, 11:11 → 13:11, toa 2 ghế 19A. Qua cổng có nhân viên, đưa hộ chiếu + vé pass giấy.",
      "at": "11:11",
      "legMin": 10,
      "dur": 0
@@ -870,7 +897,21 @@ window.SAMPLE_TRIP = {
      "mode": "walk",
      "note": "Irene chọn. Chuỗi sủi cảo áp chảo (鍋貼) và há cảo giá rẻ, sữa đậu nành ngon. Có nhiều chi nhánh quanh Xinpu và ga Bản Kiều, mở Google Maps tìm 八方雲集 gần nhất. Hợp sau một ngày đi tàu xe dài.",
      "legMin": 12,
-     "dur": 108
+     "dur": 50
+    },
+    {
+     "name": "Gà chiên muối tiêu Sư Viên (chi nhánh Bản Kiều)",
+     "en": "Shi Yun Fried Chicken – Banqiao",
+     "zh": "師園鹽酥雞 板橋店 (重慶路37-1號)",
+     "cat": "food",
+     "lat": 25.0083,
+     "lng": 121.462,
+     "cost": 150,
+     "mode": "taxi",
+     "hours": "12:00-23:50",
+     "note": "Ngọc chọn. Gà chiên giòn kèm khoai tây, tỏi, lá húng quế. Quán gốc ở chợ đêm Shida (師大路39巷14號), chi nhánh Bản Kiều gần khách sạn hơn. Mua mang về khách sạn ăn.",
+     "legMin": 10,
+     "dur": 50
     },
     {
      "name": "Khách sạn Royal Garden (đêm 5)",
@@ -880,26 +921,39 @@ window.SAMPLE_TRIP = {
      "lat": 25.0245,
      "lng": 121.4655,
      "cost": 0,
-     "mode": "walk",
+     "mode": "taxi",
      "note": "Trả phòng 28/12 trước 12:00.",
-     "legMin": 12,
+     "legMin": 10,
      "dur": 0
     }
    ]
   },
   {
    "title": "Phố Địch Hóa · mua quà · bay về",
-   "start": "09:00",
+   "start": "08:00",
    "stops": [
     {
-     "name": "Ăn sáng, trả phòng, gửi vali (Royal Garden)",
+     "name": "Ăn sáng Hảo Sơ (tiệm gốc Bản Kiều)",
+     "en": "Hao Chu Breakfast – Banqiao original",
+     "zh": "好初早餐 (文化路二段125巷70號)",
+     "cat": "food",
+     "lat": 25.0295,
+     "lng": 121.4712,
+     "cost": 180,
+     "note": "Ngọc chọn. Sandwich đùi gà (best seller) + mochi chiên. Tiệm gốc ở Bản Kiều, ngày thường mở 07:30–15:30, cuối tuần 08:00–16:00. Hay đông, tới sớm.",
+     "dur": 50
+    },
+    {
+     "name": "Trả phòng, gửi vali (Royal Garden)",
      "en": "Royal Garden Hotel, Banqiao – check-out",
      "zh": "板橋區文化路一段218號",
      "cat": "hotel",
      "lat": 25.0245,
      "lng": 121.4655,
-     "cost": 150,
+     "cost": 0,
+     "mode": "taxi",
      "note": "Gợi ý tab Optimization: mang vali tới ga Airport MRT A1 check-in sớm (EVA, trước giờ bay 3 tiếng) để đi chơi tay không.",
+     "legMin": 10,
      "dur": 30
     },
     {
@@ -914,7 +968,20 @@ window.SAMPLE_TRIP = {
      "hours": "09:00-19:00",
      "note": "MRT Beimen. Đồ khô, trà, quà.",
      "legMin": 30,
-     "dur": 125
+     "dur": 80
+    },
+    {
+     "name": "Đá bào bột trà Băng Sơn 5 Giác",
+     "en": "Bingshan 5 Jiao – traditional shaved ice",
+     "zh": "冰山5角 (酒泉街10巷5號)",
+     "cat": "food",
+     "lat": 25.0712,
+     "lng": 121.518,
+     "cost": 60,
+     "mode": "taxi",
+     "note": "Ngọc chọn. Đá bào phủ bột mì rang (麵茶) với đậu đỏ và viên dẻo, kiểu truyền thống. Gần MRT Yuanshan. Chưa tra được giờ mở cửa, xem lại Google Maps trước khi đi.",
+     "legMin": 10,
+     "dur": 25
     },
     {
      "name": "Mì thuyền Thái Hảo Cật (ăn trưa)",
@@ -925,8 +992,8 @@ window.SAMPLE_TRIP = {
      "lng": 121.53,
      "cost": 180,
      "mode": "metro",
-     "note": "Irene chọn. Mì thuyền Thái đậm vị, chua cay mặn chuẩn Thái, chủ quán người Chiang Rai. Quán nhỏ, ít chỗ. MRT xanh lá Beimen → Taipower Building (cùng tuyến), đi bộ khoảng 8 phút.",
-     "legMin": 25,
+     "note": "Irene chọn. Mì thuyền Thái đậm vị, chua cay mặn chuẩn Thái, chủ quán người Chiang Rai. Quán nhỏ, ít chỗ. MRT Yuanshan → CKS Memorial Hall đổi tuyến xanh lá → Taipower Building, đi bộ khoảng 8 phút.",
+     "legMin": 35,
      "dur": 70
     },
     {
@@ -1071,6 +1138,19 @@ window.SAMPLE_TRIP = {
    "dur": 45,
    "note": "Irene chọn. Gần MRT Dongmen. Chưa xếp vào lịch vì trưa 24/12 đã ăn Thịnh Viên, còn bụng thì ghé.",
    "hours": "11:00-21:00"
+  },
+  {
+   "name": "Mì bò Liêu Gia",
+   "en": "Liao Jia Beef Noodle",
+   "zh": "廖家牛肉麵 (金華街98號)",
+   "cat": "food",
+   "city": "Taipei",
+   "lat": 25.03,
+   "lng": 121.525,
+   "cost": 250,
+   "dur": 45,
+   "note": "Ngọc chọn. Michelin Bib, người Đài giới thiệu. Nghỉ giữa trưa 15:30–16:30, nghỉ thứ Hai. Gần Thịnh Viên: trưa 24/12 có thể đổi sang đây nếu muốn mì bò.",
+   "hours": "11:30-19:30"
   },
   {
    "name": "Din Tai Fung (gốc Tín Nghĩa)",
