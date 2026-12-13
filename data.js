@@ -28,7 +28,7 @@ window.CITIES = {
 
 window.SAMPLE_TRIP = {
  "version": 2,
- "dataVersion": "taiwan-plan-sheet-2026-12g",
+ "dataVersion": "taiwan-plan-sheet-2026-12h",
  "name": "Đài Loan 23–28/12",
  "startDate": "2026-12-23",
  "rate": 830,
@@ -80,16 +80,16 @@ window.SAMPLE_TRIP = {
      "dur": 40
     },
     {
-     "name": "Chùa Long Sơn",
-     "en": "Longshan Temple",
-     "zh": "艋舺龍山寺",
+     "name": "Phố cổ Bóc Bì Liêu",
+     "en": "Bopiliao Historic Block",
+     "zh": "剝皮寮歷史街區",
      "cat": "sight",
-     "lat": 25.0372,
-     "lng": 121.4999,
+     "lat": 25.0367,
+     "lng": 121.5013,
      "cost": 0,
      "mode": "walk",
-     "hours": "06:00-22:00",
-     "note": "Miễn phí. Ghé trên đường sang phố Hoa Tây.",
+     "hours": "09:00-18:00",
+     "note": "Dãy phố gạch đỏ thời Thanh, chụp ảnh đẹp. Miễn phí. Nghỉ thứ Hai (23/12 là thứ Tư).",
      "legMin": 10,
      "dur": 30
     },
@@ -465,23 +465,37 @@ window.SAMPLE_TRIP = {
      "cost": 120,
      "mode": "train",
      "legCost": 30,
-     "note": "Irene chọn. Mì ý (意麵) đặc sản Tainan, có 3 loại sợi: thường, rau bina, ngưu bàng. Mở từ 10:30. Gần Khổng Miếu. Tàu Shalun ga THSR → ga Tainan khoảng 25 phút, rồi taxi 7 phút.",
+     "note": "Irene chọn. Mì ý (意麵) đặc sản Tainan, có 3 loại sợi: thường, rau bina, ngưu bàng. Mở từ 10:30. Gần Bảo tàng Mỹ thuật số 2. Tàu Shalun ga THSR → ga Tainan khoảng 25 phút, rồi taxi 7 phút.",
      "legMin": 34,
-     "dur": 45
+     "dur": 40
     },
     {
-     "name": "Khổng Miếu Đài Nam",
-     "en": "Tainan Confucius Temple",
-     "zh": "臺南孔廟",
+     "name": "Bảo tàng Mỹ thuật Đài Nam số 2",
+     "en": "Tainan Art Museum Building 2",
+     "zh": "臺南市美術館2館",
      "cat": "sight",
-     "lat": 22.9905,
-     "lng": 120.204,
-     "cost": 40,
+     "lat": 22.9909,
+     "lng": 120.2016,
+     "cost": 0,
      "mode": "walk",
-     "hours": "08:30-17:30",
-     "note": "Đóng cửa khoảng 17:00 nên đi trước An Bình.",
+     "hours": "10:00-18:00",
+     "note": "Tòa nhà trắng mái ngũ giác, chụp bên ngoài miễn phí. Vào xem triển lãm khoảng NT$200. Nghỉ thứ Hai.",
      "legMin": 10,
-     "dur": 40
+     "dur": 25
+    },
+    {
+     "name": "Bách hóa Lâm",
+     "en": "Hayashi Department Store",
+     "zh": "林百貨",
+     "cat": "shop",
+     "lat": 22.9917,
+     "lng": 120.203,
+     "cost": 0,
+     "mode": "walk",
+     "hours": "11:00-21:00",
+     "note": "Bách hóa thời Nhật 1932, sân thượng cũ, nhiều đồ lưu niệm Tainan làm quà. Miễn phí vào.",
+     "legMin": 5,
+     "dur": 15
     },
     {
      "name": "An Bình: pháo đài Zeelandia, Nhà cây, phố cổ",
@@ -535,7 +549,20 @@ window.SAMPLE_TRIP = {
      "mode": "taxi",
      "note": "Năm 2025 có cây thông đèn 30m trên mặt tiền, show tuyết rơi mỗi giờ ngày 24–25/12.",
      "legMin": 15,
-     "dur": 30
+     "dur": 15
+    },
+    {
+     "name": "Khu sáng tạo Blueprint",
+     "en": "Blueprint Culture & Creative Park",
+     "zh": "藍晒圖文創園區",
+     "cat": "sight",
+     "lat": 22.9852,
+     "lng": 120.1985,
+     "cost": 0,
+     "mode": "walk",
+     "note": "Khu nhà cũ vẽ tranh tường, shop nhỏ, buổi tối lên đèn. Miễn phí. Ngay cạnh Tainan Place.",
+     "legMin": 5,
+     "dur": 20
     },
     {
      "name": "Lẩu bò tươi Hồng Ngưu (ăn tối)",
@@ -549,7 +576,7 @@ window.SAMPLE_TRIP = {
      "hours": "17:00-00:00",
      "note": "Irene chọn. Bò tươi trong ngày từ chợ Thiện Hóa, nước lẩu hầm xương 24 tiếng (đáy nồi khoảng NT$100, thêm nước miễn phí). Món nổi tiếng: đuôi bò. Nghỉ thứ Hai. Ngay cạnh Tainan Place.",
      "legMin": 5,
-     "dur": 70
+     "dur": 60
     },
     {
      "name": "Khách sạn Royal Group Motel (đêm 3)",
@@ -884,19 +911,32 @@ window.SAMPLE_TRIP = {
      "mode": "metro",
      "note": "MRT tuyến xanh (Bannan) Taipei Main → Xinpu 新埔 khoảng 15 phút, đi bộ 5 phút. No. 218, Sec. 1, Wenhua Rd., Banqiao. Nhận phòng từ 17:00.",
      "legMin": 20,
-     "dur": 58
+     "dur": 15
+    },
+    {
+     "name": "Lễ hội Giáng sinh Tân Bắc",
+     "en": "New Taipei Christmasland – Banqiao",
+     "zh": "新北歡樂耶誕城 (板橋車站 新北市民廣場)",
+     "cat": "sight",
+     "lat": 25.0137,
+     "lng": 121.4627,
+     "cost": 0,
+     "mode": "taxi",
+     "note": "Đèn Giáng sinh khổng lồ ở quảng trường trước ga Bản Kiều, thường kéo dài tới đầu tháng 1. Miễn phí. Lịch năm 2026 chưa công bố, xem lại trước khi đi.",
+     "legMin": 10,
+     "dur": 35
     },
     {
      "name": "Sủi cảo áp chảo Bát Phương (ăn tối)",
-     "en": "Bafang Dumpling – near Xinpu / Banqiao",
+     "en": "Bafang Dumpling – near Banqiao Station",
      "zh": "八方雲集",
      "cat": "food",
-     "lat": 25.0236,
-     "lng": 121.4685,
+     "lat": 25.014,
+     "lng": 121.464,
      "cost": 150,
      "mode": "walk",
      "note": "Irene chọn. Chuỗi sủi cảo áp chảo (鍋貼) và há cảo giá rẻ, sữa đậu nành ngon. Có nhiều chi nhánh quanh Xinpu và ga Bản Kiều, mở Google Maps tìm 八方雲集 gần nhất. Hợp sau một ngày đi tàu xe dài.",
-     "legMin": 12,
+     "legMin": 10,
      "dur": 50
     },
     {
@@ -2148,6 +2188,126 @@ window.SAMPLE_TRIP = {
    "cost": 150,
    "dur": 20,
    "note": "Ăn vặt local. Xúc xích heo rừng nướng, thạch ái ngọc (愛玉), đồ ăn vặt mù tạt tươi (山葵). Tối 26/12, gần khách sạn."
+  },
+  {
+   "name": "Hồng Lâu Tây Môn",
+   "en": "Red House – Ximending",
+   "zh": "西門紅樓",
+   "cat": "sight",
+   "city": "Taipei",
+   "lat": 25.042,
+   "lng": 121.5069,
+   "cost": 0,
+   "dur": 45,
+   "note": "Tham quan. Nhà hát gạch đỏ 1908, chợ đồ thiết kế, buổi tối có bar ngoài trời. Miễn phí. Cạnh khách sạn Ximending."
+  },
+  {
+   "name": "Hoa Sơn 1914",
+   "en": "Huashan 1914 Creative Park",
+   "zh": "華山1914文化創意產業園區",
+   "cat": "sight",
+   "city": "Taipei",
+   "lat": 25.0441,
+   "lng": 121.5294,
+   "cost": 0,
+   "dur": 45,
+   "note": "Tham quan. Xưởng rượu cũ thành khu sáng tạo, triển lãm, shop. Miễn phí. Gần Phụ Hàng (sáng 24/12)."
+  },
+  {
+   "name": "Phố Xích Phong + bảo tàng MOCA",
+   "en": "Chifeng Street & MOCA Taipei",
+   "zh": "赤峰街・台北當代藝術館",
+   "cat": "sight",
+   "city": "Taipei",
+   "lat": 25.051,
+   "lng": 121.52,
+   "cost": 0,
+   "dur": 45,
+   "note": "Tham quan. Hẻm cafe, shop vintage; bảo tàng nghệ thuật đương đại trong trường học cũ (khoảng NT$100). Gần ga Zhongshan / Taipei Main."
+  },
+  {
+   "name": "Làng nghệ sĩ Bảo Tàng Nham",
+   "en": "Treasure Hill Artist Village",
+   "zh": "寶藏巖國際藝術村",
+   "cat": "sight",
+   "city": "Taipei",
+   "lat": 25.0105,
+   "lng": 121.5317,
+   "cost": 0,
+   "dur": 45,
+   "note": "Tham quan. Làng nhà bám sườn đồi thành xưởng nghệ sĩ. Miễn phí, nghỉ thứ Hai. Gần quán mì thuyền Thái ở Gongguan."
+  },
+  {
+   "name": "Khuôn viên Đại học Quốc lập Đài Loan",
+   "en": "National Taiwan University campus",
+   "zh": "國立臺灣大學",
+   "cat": "sight",
+   "city": "Taipei",
+   "lat": 25.0173,
+   "lng": 121.5398,
+   "cost": 0,
+   "dur": 45,
+   "note": "Tham quan. Đại lộ cọ, kiến trúc cũ, kem bò sữa của trường. Miễn phí. Gongguan."
+  },
+  {
+   "name": "Vườn nhà họ Lâm",
+   "en": "Lin Family Mansion and Garden",
+   "zh": "林本源園邸",
+   "cat": "sight",
+   "city": "Taipei",
+   "lat": 25.0109,
+   "lng": 121.4544,
+   "cost": 0,
+   "dur": 45,
+   "note": "Tham quan. Dinh thự + vườn cổ kiểu Giang Nam. Khoảng NT$80, mở 09:00–17:00, nghỉ thứ Hai đầu tháng. Bản Kiều, gần khách sạn Royal Garden."
+  },
+  {
+   "name": "Hẻm Ốc Sên",
+   "en": "Snail Alley",
+   "zh": "蝸牛巷",
+   "cat": "sight",
+   "city": "Tainan",
+   "lat": 22.9952,
+   "lng": 120.1985,
+   "cost": 0,
+   "dur": 45,
+   "note": "Tham quan. Hẻm nhỏ trang trí ốc sên, tranh tường. Miễn phí. Gần phố Thần Nông."
+  },
+  {
+   "name": "Đường hầm cây xanh Tứ Thảo",
+   "en": "Sicao Green Tunnel boat ride",
+   "zh": "四草綠色隧道",
+   "cat": "sight",
+   "city": "Tainan",
+   "lat": 23.0185,
+   "lng": 120.1407,
+   "cost": 0,
+   "dur": 45,
+   "note": "Tham quan. Đi thuyền qua đường hầm rừng ngập mặn, khoảng NT$200. Taxi 15 phút từ An Bình; muốn đi phải bớt điểm chiều 25/12."
+  },
+  {
+   "name": "Đường mòn Thần Mộc Hương Lâm",
+   "en": "Xianglin Sacred Tree trail",
+   "zh": "香林神木",
+   "cat": "sight",
+   "city": "Alishan",
+   "lat": 23.5089,
+   "lng": 120.8061,
+   "cost": 0,
+   "dur": 45,
+   "note": "Tham quan. Cây cổ thụ khoảng 2.300 năm, đường mòn rừng bách. Gồm trong vé khu. Hợp sáng tự do 27/12."
+  },
+  {
+   "name": "Phố cổ Phấn Khởi Hồ",
+   "en": "Fenqihu Old Street",
+   "zh": "奮起湖老街",
+   "cat": "sight",
+   "city": "Alishan",
+   "lat": 23.505,
+   "lng": 120.695,
+   "cost": 0,
+   "dur": 45,
+   "note": "Tham quan. Phố núi nhỏ, ga tàu rừng cổ. Xe 7329 ghé ngày 27/12 nhưng chỉ dừng vài phút."
   }
  ],
  "budget": [

@@ -87,6 +87,17 @@ function migrate(t) {
       t.ideas = (t.ideas || []).filter(s => s.city !== 'Kaohsiung');
       return 'taiwan-plan-sheet-2026-12g';
     },
+    'taiwan-plan-sheet-2026-12g': () => {          // bỏ chùa, thêm điểm tham quan: thay ngày 1, 3, 5; giữ tick đã xong
+      [0, 2, 4].forEach(k => {
+        if (!t.days[k] || !S.days[k]) return;
+        const doneNames = new Set(t.days[k].stops.filter(s => s.done).map(s => s.name));
+        t.days[k] = clone(S.days[k]);
+        t.days[k].stops.forEach(s => { if (doneNames.has(s.name)) s.done = true; });
+      });
+      const have = new Set((t.ideas || []).map(s => s.name));
+      S.ideas.filter(s => /^Tham quan\./.test(s.note || '') && !have.has(s.name)).forEach(s => t.ideas.push(clone(s)));
+      return 'taiwan-plan-sheet-2026-12h';
+    },
   };
   let changed = false;
   while (steps[t.dataVersion]) { t.dataVersion = steps[t.dataVersion](); changed = true; }
