@@ -28,7 +28,7 @@ window.CITIES = {
 
 window.SAMPLE_TRIP = {
  "version": 2,
- "dataVersion": "taiwan-plan-sheet-2026-12j",
+ "dataVersion": "taiwan-plan-sheet-2026-12k",
  "name": "Đài Loan 23–28/12",
  "startDate": "2026-12-23",
  "rate": 830,
@@ -2416,6 +2416,54 @@ window.SAMPLE_TRIP = {
    "cost": 200,
    "dur": 45,
    "note": "Cafe. Tiệm tại nhà, không có quán. Nhắn IG @dezato_tw để đặt, lấy gần Taipei City Hall hoặc ship (tính phí). Matcha/hojicha latte, kem lạnh vị lạ, bánh chuối."
+  },
+  {
+   "name": "Bánh crepe Nhật Fun Tower (LaLaport Nam Cảng)",
+   "en": "Fun Tower Japanese crepes – LaLaport Nangang",
+   "zh": "Fun Tower 日式可麗餅 南港LaLaport",
+   "cat": "food",
+   "city": "Taipei",
+   "lat": 25.0556,
+   "lng": 121.6168,
+   "cost": 120,
+   "dur": 20,
+   "note": "Tráng miệng. Crepe cuộn kem bên trong, mặt trên khò caramel giòn. Từ NT$100. Trong TTTM LaLaport Nam Cảng, xa trung tâm (MRT Nangang)."
+  },
+  {
+   "name": "I'm donut? (Đôn Hóa)",
+   "en": "I'm donut? – Taipei Dunhua",
+   "zh": "I'm donut? 台北敦化店",
+   "cat": "food",
+   "city": "Taipei",
+   "lat": 25.044,
+   "lng": 121.549,
+   "cost": 250,
+   "dur": 20,
+   "note": "Tráng miệng. Donut rất mềm, review thích nhất vị trà sữa chuối. Khá mắc. Chi nhánh đường Đôn Hóa, vị trí trên bản đồ là gần đúng, mở Google Maps tra \"I'm donut 敦化\" trước khi đi."
+  },
+  {
+   "name": "Munchies Mafia (cheesecake)",
+   "en": "Munchies Mafia",
+   "zh": "Munchies Mafia",
+   "cat": "food",
+   "city": "Taipei",
+   "lat": null,
+   "lng": null,
+   "cost": 180,
+   "dur": 20,
+   "note": "Tráng miệng. Basque cheesecake được khen ngon nhất Đài Bắc, tan trong miệng. NT$180/miếng. Chưa có địa chỉ: tra Google Maps \"Munchies Mafia\" trước khi đi."
+  },
+  {
+   "name": "GLÖ Froyo (sữa chua đông lạnh tự chọn)",
+   "en": "GLÖ FROYO",
+   "zh": "GLÖ FROYO 自助式冷凍優格冰淇淋",
+   "cat": "food",
+   "city": "Taipei",
+   "lat": null,
+   "lng": null,
+   "cost": 150,
+   "dur": 20,
+   "note": "Tráng miệng. Tự lấy sữa chua đông lạnh và topping, cân ký tính tiền. Chưa có địa chỉ: tra Google Maps \"GLÖ FROYO\" trước khi đi."
   }
  ],
  "budget": [

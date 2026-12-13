@@ -108,6 +108,11 @@ function migrate(t) {
       S.ideas.filter(s => /^Cafe\./.test(s.note || '') && !have.has(s.name)).forEach(s => t.ideas.push(clone(s)));
       return 'taiwan-plan-sheet-2026-12j';
     },
+    'taiwan-plan-sheet-2026-12j': () => {          // 4 quán tráng miệng: chỉ thêm vào tab Quán
+      const have = new Set((t.ideas || []).map(s => s.name));
+      S.ideas.filter(s => /^Tráng miệng\./.test(s.note || '') && !have.has(s.name)).forEach(s => t.ideas.push(clone(s)));
+      return 'taiwan-plan-sheet-2026-12k';
+    },
   };
   let changed = false;
   while (steps[t.dataVersion]) { t.dataVersion = steps[t.dataVersion](); changed = true; }
