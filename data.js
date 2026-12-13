@@ -28,7 +28,7 @@ window.CITIES = {
 
 window.SAMPLE_TRIP = {
  "version": 2,
- "dataVersion": "taiwan-plan-sheet-2026-12h",
+ "dataVersion": "taiwan-plan-sheet-2026-12i",
  "name": "Đài Loan 23–28/12",
  "startDate": "2026-12-23",
  "rate": 830,
@@ -2308,6 +2308,102 @@ window.SAMPLE_TRIP = {
    "cost": 0,
    "dur": 45,
    "note": "Tham quan. Phố núi nhỏ, ga tàu rừng cổ. Xe 7329 ghé ngày 27/12 nhưng chỉ dừng vài phút."
+  },
+  {
+   "name": "Aki Matcha Bar (Thu Chi Mộ)",
+   "en": "Aki Matcha Bar",
+   "zh": "秋之暮",
+   "cat": "drink",
+   "city": "Taipei",
+   "lat": 25.0627,
+   "lng": 121.51,
+   "cost": 300,
+   "dur": 45,
+   "note": "Cafe. Phố Địch Hóa đoạn 1 số 350. Toast matcha, matcha latte ngon nhưng hơi mắc. Menu không có tiếng Anh. Nên đặt chỗ trước. Hợp ghé sáng 28/12 lúc dạo phố Địch Hóa."
+  },
+  {
+   "name": "COACH Play & Cafe (phố Xích Phong)",
+   "en": "COACH Play & Cafe",
+   "zh": "COACH 赤峰街",
+   "cat": "drink",
+   "city": "Taipei",
+   "lat": 25.0548,
+   "lng": 121.5205,
+   "cost": 250,
+   "dur": 45,
+   "note": "Cafe. Hẻm 17 phố Xích Phong số 18-1, Trung Sơn. Tầng trệt đồ COACH + cafe phía sau, tầng trên có túi tote chỉ bán ở Đài Bắc. Cinnamon latte hơi ngọt."
+  },
+  {
+   "name": "Simple Kaffa tầng 88 Taipei 101",
+   "en": "Simple Kaffa Sola – Taipei 101",
+   "zh": "興波咖啡 台北101 88樓",
+   "cat": "drink",
+   "city": "Taipei",
+   "lat": 25.0339,
+   "lng": 121.5645,
+   "cost": 450,
+   "dur": 45,
+   "note": "Cafe. View toàn thành phố từ tầng 88. Rất đông, phải đặt bàn trước. Bánh cuộn matcha ngon, hơi mắc. Hợp tối 24/12 ở Tín Nghĩa."
+  },
+  {
+   "name": "Ouvert Seoul (Quang Phục)",
+   "en": "Ouvert Seoul Taipei – Guangfu",
+   "zh": "Ouvert Seoul 光復店",
+   "cat": "drink",
+   "city": "Taipei",
+   "lat": 25.0383,
+   "lng": 121.557,
+   "cost": 350,
+   "dur": 45,
+   "note": "Cafe. Hẻm 308 đường Quang Phục Nam số 18, Đại An. Croissant khổng lồ trước cửa để chụp ảnh. Pain au chocolat plate, brown sugar latte (ly nhỏ)."
+  },
+  {
+   "name": "CRO#FEE Đôn Nam",
+   "en": "CRO#FEE – Dunnan",
+   "zh": "咖啡井 敦南店",
+   "cat": "drink",
+   "city": "Taipei",
+   "lat": 25.0437,
+   "lng": 121.5495,
+   "cost": 350,
+   "dur": 45,
+   "note": "Cafe. Hẻm 161 đường Đôn Hóa Nam đoạn 1 số 32, Đại An. Croffle maple kem, Americano ổi đá, set ăn sáng croissant trứng. Có 2 chi nhánh."
+  },
+  {
+   "name": "Horoka (Mộc Ca)",
+   "en": "Horoka",
+   "zh": "木咖",
+   "cat": "drink",
+   "city": "Taipei",
+   "lat": 25.0378,
+   "lng": 121.4985,
+   "cost": 250,
+   "dur": 45,
+   "note": "Cafe. Hẻm 40 phố Quý Dương đoạn 2 số 6, Vạn Hoa (gần Ximending). 5/5: latte kẹo tổ ong, chiffon hạt dẻ hojicha, phần đủ 2 người."
+  },
+  {
+   "name": "Egghost (Tam Nguyên)",
+   "en": "Egghost – Sanyuan",
+   "zh": "蛋宅 三元店",
+   "cat": "drink",
+   "city": "Taipei",
+   "lat": 25.0306,
+   "lng": 121.5063,
+   "cost": 250,
+   "dur": 45,
+   "note": "Cafe. Phố Tam Nguyên số 176, tầng 1, Trung Chính. Hojicha latte ngon, chiffon Earl Grey mật ong không quá ngọt."
+  },
+  {
+   "name": "Dezato Matcha (đặt qua IG)",
+   "en": "Dezato Matcha TPE",
+   "zh": "Dezato Matcha",
+   "cat": "drink",
+   "city": "Taipei",
+   "lat": 25.0375,
+   "lng": 121.5645,
+   "cost": 200,
+   "dur": 45,
+   "note": "Cafe. Tiệm tại nhà, không có quán. Nhắn IG @dezato_tw để đặt, lấy gần Taipei City Hall hoặc ship (tính phí). Matcha/hojicha latte, kem lạnh vị lạ, bánh chuối."
   }
  ],
  "budget": [
