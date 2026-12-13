@@ -473,12 +473,12 @@ function renderPlan() {
 // ---------- Render: explore ----------
 // Tab Quán: quán để dành + các quán ăn uống đã xếp trong lịch (hiện nhãn ngày, bấm để tới lịch)
 const CITY_TAG = { 'Đài Bắc': 'Taipei', 'Đài Nam': 'Tainan', 'A Lý Sơn': 'Alishan', 'Đài Trung': 'Chiayi', 'Cao Hùng': 'Kaohsiung', 'Hoa Liên': 'Hualien' };
-const EAT_CATS = ['food', 'drink', 'market'];
+const PLACE_CATS = ['food', 'drink', 'market', 'sight', 'shop'];
 function exploreItems() {
   const sched = [];
   trip.days.forEach((d, k) => computeDay(d).rows.forEach(r => {
     const s = r.s;
-    if (!EAT_CATS.includes(s.cat) || !hasLoc(s)) return;
+    if (!PLACE_CATS.includes(s.cat) || !hasLoc(s)) return;
     sched.push({ s, k, t: r.arrive, city: CITY_TAG[nearestCity([+s.lat, +s.lng])] || '' });
   }));
   const ideas = trip.ideas.map(s => ({ s, k: null, city: s.city || '' }));
@@ -486,25 +486,25 @@ function exploreItems() {
 }
 function renderExplore() {
   const all = exploreItems();
-  $('#catChips').innerHTML = [['all', 'Tất cả'], ['sched', 'Đã trong lịch'], ['free', 'Chưa xếp'], ...Object.entries(CATS).filter(([k]) => all.some(x => x.s.cat === k)).map(([k, v]) => [k, v.label])]
+  if (ui.cat === 'sched' || ui.cat === 'free') ui.cat = 'all';
+  $('#catChips').innerHTML = [['all', 'Tất cả'], ...Object.entries(CATS).filter(([k]) => all.some(x => x.s.cat === k)).map(([k, v]) => [k, v.label])]
     .map(([k, l]) => `<button class="chip ${ui.cat === k ? 'on' : ''}" data-action="cat" data-cat="${k}">${l}</button>`).join('');
   const cities = [...new Set(all.map(x => x.city).filter(Boolean))];
   $('#cityChips').innerHTML = cities.length ? [['all', 'Mọi nơi'], ...cities.map(c => [c, c])]
     .map(([k, l]) => `<button class="chip ${ui.city === k ? 'on' : ''}" data-action="city" data-city="${esc(k)}">${esc(l)}</button>`).join('') : '';
   const q = ui.q.trim().toLowerCase();
   const list = all.filter(({ s, k, city }) =>
-    (ui.cat === 'all' || (ui.cat === 'sched' ? k !== null : ui.cat === 'free' ? k === null : s.cat === ui.cat)) &&
+    (ui.cat === 'all' || s.cat === ui.cat) &&
     (ui.city === 'all' || city === ui.city) &&
     (!q || [s.name, s.en, s.zh, s.note].join(' ').toLowerCase().includes(q)));
   $('#ideaList').innerHTML = list.length ? list.map(({ s, k, t, city }) => {
     const open = ui.openIdea === s.id, inPlan = k !== null;
-    const action = inPlan
-      ? `<button class="plan-badge${s.done ? ' done' : ''}" data-action="goto" data-day="${k}" data-id="${s.id}" aria-label="Xem ${esc(s.name)} trong lịch">${s.done ? SV(IC.check, 12) + ' ' : ''}N${k + 1} · ${fmt(t)}</button>`
-      : `<button class="add-btn" data-action="pick-day" data-id="${s.id}" aria-label="Thêm ${esc(s.name)} vào lịch">${SV(IC.plus, 20)}</button>`;
+    const action = inPlan ? '' : `<button class="add-btn" data-action="pick-day" data-id="${s.id}" aria-label="Thêm ${esc(s.name)} vào lịch">${SV(IC.plus, 20)}</button>`;
+    const planLine = inPlan ? `<span class="plan-line${s.done ? ' done' : ''}">${s.done ? 'Đã đi · ' : 'Trong lịch · '}N${k + 1} · ${dShort(dayDate(k))} · ${fmt(t)}</span>` : '';
     return `<li class="idea ${open ? 'open' : ''} ${inPlan ? 'in-plan' : ''}">
       <div class="idea-row" data-action="open-idea" data-id="${s.id}" role="button" tabindex="0" aria-expanded="${open}">
         ${tile(s, 44)}
-        <div class="idea-name"><b>${esc(s.name)}</b><span class="sub">${[s.en, city, +s.cost ? nt(s.cost) : ''].filter(Boolean).map(esc).join(' · ')}</span></div>
+        <div class="idea-name"><b>${esc(s.name)}</b><span class="sub">${[s.en, city, +s.cost ? nt(s.cost) : ''].filter(Boolean).map(esc).join(' · ')}</span>${planLine}</div>
         ${action}
       </div>
       ${open ? `<div class="idea-detail">

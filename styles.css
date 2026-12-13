@@ -603,3 +603,5 @@ dialog.driver { width: 100%; max-width: 520px; }
 .duo-photo img { max-height: 44vh; }
 .plan-badge { flex: none; border: 0; border-radius: 999px; padding: 6px 10px; background: var(--accent-soft); color: var(--accent); font-size: .74rem; font-weight: 700; font-variant-numeric: tabular-nums; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 2px; }
 .plan-badge.done { background: var(--surface-2); color: var(--muted); }
+.plan-line { display: block; margin-top: 3px; font-size: .74rem; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+.plan-line.done { color: var(--muted); font-weight: 600; }
