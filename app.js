@@ -78,6 +78,11 @@ function migrate(t) {
       S.ideas.filter(s => /Ngọc chọn/.test(s.note || '') && !have.has(s.name)).forEach(s => t.ideas.push(clone(s)));
       return 'taiwan-plan-sheet-2026-12e';
     },
+    'taiwan-plan-sheet-2026-12e': () => {          // 21 quán ăn vặt local: chỉ thêm vào tab Quán, không đụng lịch
+      const have = new Set((t.ideas || []).map(s => s.name));
+      S.ideas.filter(s => /^Ăn vặt local/.test(s.note || '') && !have.has(s.name)).forEach(s => t.ideas.push(clone(s)));
+      return 'taiwan-plan-sheet-2026-12f';
+    },
   };
   let changed = false;
   while (steps[t.dataVersion]) { t.dataVersion = steps[t.dataVersion](); changed = true; }
