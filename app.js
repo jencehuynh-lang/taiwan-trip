@@ -125,6 +125,11 @@ function migrate(t) {
       (t.ideas || []).forEach(fix);
       return 'taiwan-plan-sheet-2026-12l';
     },
+    'taiwan-plan-sheet-2026-12l': () => {          // thêm bảo tàng khủng long (cafe)
+      const have = new Set((t.ideas || []).map(s => s.name));
+      S.ideas.filter(s => /^Bảo tàng khủng long/.test(s.name) && !have.has(s.name)).forEach(s => t.ideas.push(clone(s)));
+      return 'taiwan-plan-sheet-2026-12m';
+    },
   };
   let changed = false;
   while (steps[t.dataVersion]) { t.dataVersion = steps[t.dataVersion](); changed = true; }

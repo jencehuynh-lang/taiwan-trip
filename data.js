@@ -30,7 +30,7 @@ window.CITIES = {
 
 window.SAMPLE_TRIP = {
  "version": 2,
- "dataVersion": "taiwan-plan-sheet-2026-12l",
+ "dataVersion": "taiwan-plan-sheet-2026-12m",
  "name": "Đài Loan 23–28/12",
  "startDate": "2026-12-23",
  "rate": 830,
@@ -2262,6 +2262,18 @@ window.SAMPLE_TRIP = {
    "cost": 0,
    "dur": 45,
    "note": "Tham quan. Dinh thự + vườn cổ kiểu Giang Nam. Khoảng NT$80, mở 09:00–17:00, nghỉ thứ Hai đầu tháng. Bản Kiều, gần khách sạn Royal Garden."
+  },
+  {
+   "name": "Bảo tàng khủng long + cafe (Bảo tàng Quốc gia Đài Loan, nhà Ngân hàng Đất đai)",
+   "en": "National Taiwan Museum – Land Bank Exhibition Hall (dinosaur cafe)",
+   "zh": "國立臺灣博物館 古生物館 (土銀展示館)",
+   "cat": "sight",
+   "city": "Taipei",
+   "lat": 25.0428,
+   "lng": 121.5131,
+   "cost": 0,
+   "dur": 45,
+   "note": "Tham quan. Toà ngân hàng cổ thời Nhật, sảnh chính treo bộ xương khủng long và cá voi, có quán cafe ngay trong bảo tàng. Vé khoảng NT$30, nghỉ thứ Hai. Đường Tương Dương 25, cạnh công viên 228, đi bộ 10 phút từ ga Taipei Main (MRT NTU Hospital gần hơn)."
   },
   {
    "name": "Hẻm Ốc Sên",
