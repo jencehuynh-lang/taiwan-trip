@@ -113,6 +113,18 @@ function migrate(t) {
       S.ideas.filter(s => /^Tráng miệng\./.test(s.note || '') && !have.has(s.name)).forEach(s => t.ideas.push(clone(s)));
       return 'taiwan-plan-sheet-2026-12k';
     },
+    'taiwan-plan-sheet-2026-12k': () => {          // tách loại: món chính / ăn vặt & dessert / trà sữa & trà / cafe & đồ uống
+      const catOf = {};
+      S.days.forEach(d => d.stops.forEach(s => { catOf[s.name] = s.cat; }));
+      S.ideas.forEach(s => { catOf[s.name] = s.cat; });
+      const fix = s => {
+        if (catOf[s.name]) s.cat = catOf[s.name];
+        else if (s.cat === 'drink' && /trà|tea|茶|boba|trân châu/i.test([s.name, s.en, s.zh].join(' '))) s.cat = 'tea';
+      };
+      t.days.forEach(d => d.stops.forEach(fix));
+      (t.ideas || []).forEach(fix);
+      return 'taiwan-plan-sheet-2026-12l';
+    },
   };
   let changed = false;
   while (steps[t.dataVersion]) { t.dataVersion = steps[t.dataVersion](); changed = true; }
@@ -360,7 +372,9 @@ const IC = {
 const CAT_IC = {
   sight: '<path d="M3 19l6-9 4 6 3-4 5 7z"/><circle cx="16.5" cy="6.5" r="2"/>',
   food: '<path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M9 7.5c0-1.5 1.5-1.5 1.5-3M13.5 7.5c0-1.5 1.5-1.5 1.5-3"/>',
-  drink: '<path d="M7 8h10l-1.4 12H8.4z"/><path d="M6 8h12"/><path d="M12.5 8l2.5-5"/><circle cx="10.5" cy="16.5" r=".9"/><circle cx="13.5" cy="17.5" r=".9"/><circle cx="12" cy="14.5" r=".9"/>',
+  snack: '<path d="M4 13h16l-1.5 6.5h-13z"/><path d="M6 13a6 6 0 0 1 12 0"/><path d="M12 7V4.5"/><circle cx="12" cy="4" r=".9"/>',
+  drink: '<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8.5 6c0-1 1-1 1-2M12 6c0-1 1-1 1-2"/>',
+  tea: '<path d="M7 8h10l-1.4 12H8.4z"/><path d="M6 8h12"/><path d="M12.5 8l2.5-5"/><circle cx="10.5" cy="16.5" r=".9"/><circle cx="13.5" cy="17.5" r=".9"/><circle cx="12" cy="14.5" r=".9"/>',
   market: '<path d="M4 9l1.6-4.5h12.8L20 9"/><path d="M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5.5 12v8h13v-8"/>',
   shop: '<path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/>',
   hotel: '<path d="M3 19V9M3 15h18v4M21 19v-4a3 3 0 0 0-3-3h-7v3"/><circle cx="7" cy="12" r="1.6"/>',
@@ -488,7 +502,7 @@ function renderPlan() {
 // ---------- Render: explore ----------
 // Tab Quán: quán để dành + các quán ăn uống đã xếp trong lịch (hiện nhãn ngày, bấm để tới lịch)
 const CITY_TAG = { 'Đài Bắc': 'Taipei', 'Đài Nam': 'Tainan', 'A Lý Sơn': 'Alishan', 'Đài Trung': 'Chiayi', 'Cao Hùng': 'Kaohsiung', 'Hoa Liên': 'Hualien' };
-const PLACE_CATS = ['food', 'drink', 'market', 'sight', 'shop'];
+const PLACE_CATS = ['food', 'snack', 'tea', 'drink', 'market', 'sight', 'shop'];
 function exploreItems() {
   const sched = [];
   trip.days.forEach((d, k) => computeDay(d).rows.forEach(r => {
@@ -747,7 +761,7 @@ function renderHome() {
   const dayTotal = trip.days.reduce((a, d) => a + computeDay(d).cost, 0) * trip.rate;
   const fixed = trip.budget.reduce((a, b) => a + (b.cur === 'VND' ? +b.amount : +b.amount * trip.rate), 0);
   const grand = dayTotal + fixed, target = trip.target || grand;
-  const teas = trip.ideas.filter(s => s.cat === 'drink').length;
+  const teas = trip.ideas.filter(s => s.cat === 'tea').length;
   $('#miniRow').innerHTML = `
     <button class="mini" data-view="prep"><span class="eyebrow">Checklist</span><b>Còn ${trip.checklist.length - done} việc</b><div class="bar"><i style="width:${Math.round(done / tot * 100)}%"></i></div></button>
     <button class="mini" data-view="budget"><span class="eyebrow">Ngân sách / người</span><b>${vnd(grand)}</b><div class="bar"><i style="width:${Math.min(100, Math.round(grand / target * 100))}%"></i></div></button>
