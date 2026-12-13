@@ -451,30 +451,50 @@ function renderPlan() {
 }
 
 // ---------- Render: explore ----------
+// Tab Quán: quán để dành + các quán ăn uống đã xếp trong lịch (hiện nhãn ngày, bấm để tới lịch)
+const CITY_TAG = { 'Đài Bắc': 'Taipei', 'Đài Nam': 'Tainan', 'A Lý Sơn': 'Alishan', 'Đài Trung': 'Chiayi', 'Cao Hùng': 'Kaohsiung', 'Hoa Liên': 'Hualien' };
+const EAT_CATS = ['food', 'drink', 'market'];
+function exploreItems() {
+  const sched = [];
+  trip.days.forEach((d, k) => computeDay(d).rows.forEach(r => {
+    const s = r.s;
+    if (!EAT_CATS.includes(s.cat) || !hasLoc(s)) return;
+    sched.push({ s, k, t: r.arrive, city: CITY_TAG[nearestCity([+s.lat, +s.lng])] || '' });
+  }));
+  const ideas = trip.ideas.map(s => ({ s, k: null, city: s.city || '' }));
+  return [...sched, ...ideas];
+}
 function renderExplore() {
-  $('#catChips').innerHTML = [['all', 'Tất cả'], ...Object.entries(CATS).filter(([k]) => trip.ideas.some(s => s.cat === k)).map(([k, v]) => [k, v.label])]
+  const all = exploreItems();
+  $('#catChips').innerHTML = [['all', 'Tất cả'], ['sched', 'Đã trong lịch'], ['free', 'Chưa xếp'], ...Object.entries(CATS).filter(([k]) => all.some(x => x.s.cat === k)).map(([k, v]) => [k, v.label])]
     .map(([k, l]) => `<button class="chip ${ui.cat === k ? 'on' : ''}" data-action="cat" data-cat="${k}">${l}</button>`).join('');
-  const cities = [...new Set(trip.ideas.map(s => s.city).filter(Boolean))];
+  const cities = [...new Set(all.map(x => x.city).filter(Boolean))];
   $('#cityChips').innerHTML = cities.length ? [['all', 'Mọi nơi'], ...cities.map(c => [c, c])]
     .map(([k, l]) => `<button class="chip ${ui.city === k ? 'on' : ''}" data-action="city" data-city="${esc(k)}">${esc(l)}</button>`).join('') : '';
   const q = ui.q.trim().toLowerCase();
-  const list = trip.ideas.filter(s => (ui.cat === 'all' || s.cat === ui.cat) && (ui.city === 'all' || s.city === ui.city) &&
+  const list = all.filter(({ s, k, city }) =>
+    (ui.cat === 'all' || (ui.cat === 'sched' ? k !== null : ui.cat === 'free' ? k === null : s.cat === ui.cat)) &&
+    (ui.city === 'all' || city === ui.city) &&
     (!q || [s.name, s.en, s.zh, s.note].join(' ').toLowerCase().includes(q)));
-  $('#ideaList').innerHTML = list.length ? list.map(s => {
-    const open = ui.openIdea === s.id;
-    return `<li class="idea ${open ? 'open' : ''}">
+  $('#ideaList').innerHTML = list.length ? list.map(({ s, k, t, city }) => {
+    const open = ui.openIdea === s.id, inPlan = k !== null;
+    const action = inPlan
+      ? `<button class="plan-badge${s.done ? ' done' : ''}" data-action="goto" data-day="${k}" data-id="${s.id}" aria-label="Xem ${esc(s.name)} trong lịch">${s.done ? SV(IC.check, 12) + ' ' : ''}N${k + 1} · ${fmt(t)}</button>`
+      : `<button class="add-btn" data-action="pick-day" data-id="${s.id}" aria-label="Thêm ${esc(s.name)} vào lịch">${SV(IC.plus, 20)}</button>`;
+    return `<li class="idea ${open ? 'open' : ''} ${inPlan ? 'in-plan' : ''}">
       <div class="idea-row" data-action="open-idea" data-id="${s.id}" role="button" tabindex="0" aria-expanded="${open}">
         ${tile(s, 44)}
-        <div class="idea-name"><b>${esc(s.name)}</b><span class="sub">${[s.en, s.city, +s.cost ? nt(s.cost) : ''].filter(Boolean).map(esc).join(' · ')}</span></div>
-        <button class="add-btn" data-action="pick-day" data-id="${s.id}" aria-label="Thêm ${esc(s.name)} vào lịch">${SV(IC.plus, 20)}</button>
+        <div class="idea-name"><b>${esc(s.name)}</b><span class="sub">${[s.en, city, +s.cost ? nt(s.cost) : ''].filter(Boolean).map(esc).join(' · ')}</span></div>
+        ${action}
       </div>
       ${open ? `<div class="idea-detail">
         ${s.zh ? `<p class="zh">${esc(s.zh)}</p>` : ''}
         ${s.note ? `<p class="stop-note">${esc(s.note)}</p>` : ''}
         ${s.hours ? `<p class="small muted">Giờ mở cửa ${esc(s.hours)}</p>` : ''}
         <div class="detail-actions">
+          ${inPlan ? `<button class="btn sm" data-action="goto" data-day="${k}" data-id="${s.id}">Xem trong lịch N${k + 1}</button>` : ''}
           <a class="btn sm ghost" href="${gmPlace(s)}" target="_blank" rel="noopener">Bản đồ</a>
-          <button class="btn sm ghost" data-action="edit" data-day="idea" data-id="${s.id}">Sửa</button>
+          <button class="btn sm ghost" data-action="edit" data-day="${inPlan ? k : 'idea'}" data-id="${s.id}">Sửa</button>
         </div>
       </div>` : ''}
     </li>`; }).join('') : `<li class="empty">Không có chỗ nào khớp. Bấm “+ Địa điểm mới” để thêm.</li>`;
@@ -834,7 +854,7 @@ function onAction(e) {
     case 'goto': ui.view = 'plan'; ui.day = +el.dataset.day; lastFitDay = -1; save(); render(); window.scrollTo(0, 0);
       if (id) setTimeout(() => document.querySelector(`#timeline .stop[data-id="${id}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 60);
       break;
-    case 'new-idea': openStop(null, null, { target: 'idea', cat: ui.cat !== 'all' ? ui.cat : 'food' }); break;
+    case 'new-idea': openStop(null, null, { target: 'idea', cat: CATS[ui.cat] ? ui.cat : 'food' }); break;
     case 'edit': map?.closePopup(); openStop(el.dataset.day === 'idea' ? 'idea' : +el.dataset.day, id); break;
     case 'close-dlg': el.closest('dialog').close(); break;
     case 'optimize':
