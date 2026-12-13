@@ -83,6 +83,10 @@ function migrate(t) {
       S.ideas.filter(s => /^Ăn vặt local/.test(s.note || '') && !have.has(s.name)).forEach(s => t.ideas.push(clone(s)));
       return 'taiwan-plan-sheet-2026-12f';
     },
+    'taiwan-plan-sheet-2026-12f': () => {          // không đi Cao Hùng: bỏ quán ở Kaohsiung khỏi tab Quán
+      t.ideas = (t.ideas || []).filter(s => s.city !== 'Kaohsiung');
+      return 'taiwan-plan-sheet-2026-12g';
+    },
   };
   let changed = false;
   while (steps[t.dataVersion]) { t.dataVersion = steps[t.dataVersion](); changed = true; }

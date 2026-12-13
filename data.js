@@ -28,7 +28,7 @@ window.CITIES = {
 
 window.SAMPLE_TRIP = {
  "version": 2,
- "dataVersion": "taiwan-plan-sheet-2026-12f",
+ "dataVersion": "taiwan-plan-sheet-2026-12g",
  "name": "Đài Loan 23–28/12",
  "startDate": "2026-12-23",
  "rate": 830,
@@ -1176,19 +1176,6 @@ window.SAMPLE_TRIP = {
    "cost": 300,
    "dur": 60,
    "note": "Irene chọn. Chưa tra ra tên quán, chỉ có địa chỉ. Ngay cạnh bánh hành Thiên Tân. Hợp làm bữa tối hôm trời lạnh."
-  },
-  {
-   "name": "Bánh trứng kiểu miền Nam Lan Tỉnh",
-   "en": "Lan Jing Breakfast – southern dan bing",
-   "zh": "蘭井早餐 (高雄 嫩江街111號)",
-   "cat": "food",
-   "city": "Kaohsiung",
-   "lat": 22.646,
-   "lng": 120.319,
-   "cost": 80,
-   "dur": 30,
-   "note": "Irene chọn. Quán ở Cao Hùng, không nằm trên lộ trình. Sáng 26/12 ở Tainan có thể tìm bánh trứng (蛋餅) kiểu miền Nam thay thế.",
-   "hours": "06:00-12:00"
   },
   {
    "name": "Trà sữa đường đen Hạnh Phúc Đường",
