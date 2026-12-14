@@ -144,6 +144,10 @@ function migrate(t) {
       S.ideas.filter(s => /^Review TikTok\./.test(s.note || '') && !have.has(s.name)).forEach(s => t.ideas.push(clone(s)));
       return 'taiwan-plan-sheet-2026-12o';
     },
+    'taiwan-plan-sheet-2026-12o': () => {          // không đi Đài Trung: bỏ quán ở Taichung khỏi tab Quán
+      t.ideas = (t.ideas || []).filter(s => s.city !== 'Taichung');
+      return 'taiwan-plan-sheet-2026-12p';
+    },
   };
   let changed = false;
   while (steps[t.dataVersion]) { t.dataVersion = steps[t.dataVersion](); changed = true; }
