@@ -1091,5 +1091,6 @@ document.getElementById('duoPop').addEventListener('click', (e) => { if (e.targe
 try { initMap(); } catch (e) { $('#map').innerHTML = '<p class="empty">Không tải được bản đồ (cần mạng).</p>'; }
 render();
 fetchWeather();
+showDuo();
 window.addEventListener('resize', () => map?.invalidateSize());
 })();
