@@ -30,7 +30,7 @@ window.CITIES = {
 
 window.SAMPLE_TRIP = {
  "version": 2,
- "dataVersion": "taiwan-plan-sheet-2026-12m",
+ "dataVersion": "taiwan-plan-sheet-2026-12n",
  "name": "Đài Loan 23–28/12",
  "startDate": "2026-12-23",
  "rate": 830,
@@ -1229,7 +1229,7 @@ window.SAMPLE_TRIP = {
    "lng": 121.507,
    "cost": 70,
    "dur": 15,
-   "note": "Nên thử: Sữa tươi trân châu đường đen · Có chi nhánh ở Ximending, làm trân châu tại chỗ"
+   "note": "Nên thử: Sữa tươi trân châu đường đen · Có chi nhánh ở Ximending, làm trân châu tại chỗ. Chi nhánh Ximending bán thêm tiểu long bao, review chấm 9/10"
   },
   {
    "name": "Trà sữa Xuân Thủy Đường (cha đẻ trà sữa trân châu)",
@@ -1241,7 +1241,7 @@ window.SAMPLE_TRIP = {
    "lng": 121.5205,
    "cost": 70,
    "dur": 15,
-   "note": "Nên thử: Trà sữa trân châu · Thương hiệu nhận là nơi ra đời trà sữa trân châu, có chỗ ngồi và đồ ăn"
+   "note": "Nên thử: Trà sữa trân châu · Thương hiệu nhận là nơi ra đời trà sữa trân châu, có chỗ ngồi và đồ ăn. Gọi kèm hoành thánh sốt cay và gà chiên kiểu Đài, review khen hết lời"
   },
   {
    "name": "Sữa tươi đường đen Lão Hổ Đường",
@@ -2478,6 +2478,78 @@ window.SAMPLE_TRIP = {
    "cost": 150,
    "dur": 20,
    "note": "Tráng miệng. Tự lấy sữa chua đông lạnh và topping, cân ký tính tiền. Chưa có địa chỉ: tra Google Maps \"GLÖ FROYO\" trước khi đi."
+  },
+  {
+   "name": "Ramen Ichiran",
+   "en": "Ichiran Ramen",
+   "zh": "一蘭拉麵",
+   "cat": "food",
+   "city": "Taipei",
+   "lat": null,
+   "lng": null,
+   "cost": 330,
+   "dur": 30,
+   "note": "Review TikTok. Ramen nước cốt xương heo, ngồi buồng riêng, tự chọn độ cay, độ đậm. Hay phải xếp hàng, đi giờ lệch (sau 14:00 hoặc tối muộn) cho đỡ chờ. Có vài chi nhánh ở Đài Bắc, tra Google Maps \"一蘭\" chọn chỗ gần nhất."
+  },
+  {
+   "name": "Cơm bò Sukiya (Tây Môn Đình)",
+   "en": "Sukiya – Ximending",
+   "zh": "すき家 西門町",
+   "cat": "food",
+   "city": "Taipei",
+   "lat": 25.0428,
+   "lng": 121.5072,
+   "cost": 150,
+   "dur": 30,
+   "note": "Review TikTok. Chuỗi cơm bò Nhật, rẻ, nhanh, mở khuya. Cơm bò hành 8/10. Ngại vị bò hầm thì chọn bò nướng sốt (焼肉丼). Vị trí gần đúng, Tây Môn Đình có nhiều chi nhánh."
+  },
+  {
+   "name": "Cơm chiên Kim Nguyên Bảo (Tây Môn Đình)",
+   "en": "Jin Yuan Bao Fried Rice – Ximending",
+   "zh": "金元寶炒飯",
+   "cat": "food",
+   "city": "Taipei",
+   "lat": 25.044,
+   "lng": 121.5058,
+   "cost": 130,
+   "dur": 30,
+   "note": "Review TikTok. Cơm chiên bò, review chấm \"10000000/10\", mua mang về khách sạn ăn được. Nghỉ thứ Ba. Vị trí gần đúng, tra Google Maps \"金元寶炒飯 西門\" trước khi đi."
+  },
+  {
+   "name": "Nhà hàng Cửu Phần Hồng Lâu",
+   "en": "Jiufen Red House",
+   "zh": "九份紅樓",
+   "cat": "food",
+   "city": "Taipei",
+   "lat": 25.1096,
+   "lng": 121.8446,
+   "cost": 350,
+   "dur": 30,
+   "note": "Review TikTok. Nhà hàng có ban công nhìn xuống phố đèn lồng Cửu Phần. Tiểu long bao, cơm chiên tôm trứng, review 9/10. Hợp tối 23/12 lúc tour ghé Cửu Phần: ăn tối ở đây thay vì ăn vặt."
+  },
+  {
+   "name": "Bánh hành kẹp Tây Môn Đình",
+   "en": "Ximending Scallion Pancake",
+   "zh": "西門町蔥抓餅",
+   "cat": "snack",
+   "city": "Taipei",
+   "lat": 25.0425,
+   "lng": 121.5082,
+   "cost": 70,
+   "dur": 30,
+   "note": "Review TikTok. Xe đẩy bánh hành ngàn lớp, NT$60–90. Gọi thêm trứng (加蛋 +10), thịt xông khói (培根) hoặc phô mai (起士). Né vị cá ngừ (鮪魚). Vị trí gần đúng."
+  },
+  {
+   "name": "Khoai tây lắc Potato Corner (Tây Môn Đình)",
+   "en": "Potato Corner – Ximending",
+   "zh": "Potato Corner 西門町",
+   "cat": "snack",
+   "city": "Taipei",
+   "lat": 25.0433,
+   "lng": 121.5066,
+   "cost": 100,
+   "dur": 30,
+   "note": "Review TikTok. Khoai tây chiên lắc bột vị (phô mai, chua cay, BBQ), thương hiệu Philippines. Vị trí gần đúng."
   }
  ],
  "budget": [

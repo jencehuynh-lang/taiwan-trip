@@ -130,6 +130,15 @@ function migrate(t) {
       S.ideas.filter(s => /^Bảo tàng khủng long/.test(s.name) && !have.has(s.name)).forEach(s => t.ideas.push(clone(s)));
       return 'taiwan-plan-sheet-2026-12m';
     },
+    'taiwan-plan-sheet-2026-12m': () => {          // 6 quán review TikTok (Tây Môn Đình, Cửu Phần) + ghi chú mới cho Hạnh Phúc Đường, Xuân Thủy Đường
+      const have = new Set((t.ideas || []).map(s => s.name));
+      S.ideas.filter(s => /^Review TikTok\./.test(s.note || '') && !have.has(s.name)).forEach(s => t.ideas.push(clone(s)));
+      ['Trà sữa đường đen Hạnh Phúc Đường', 'Trà sữa Xuân Thủy Đường (cha đẻ trà sữa trân châu)'].forEach(n => {
+        const src = S.ideas.find(s => s.name === n), dst = (t.ideas || []).find(s => s.name === n);
+        if (src && dst) dst.note = src.note;
+      });
+      return 'taiwan-plan-sheet-2026-12n';
+    },
   };
   let changed = false;
   while (steps[t.dataVersion]) { t.dataVersion = steps[t.dataVersion](); changed = true; }
