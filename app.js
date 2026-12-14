@@ -139,6 +139,11 @@ function migrate(t) {
       });
       return 'taiwan-plan-sheet-2026-12n';
     },
+    'taiwan-plan-sheet-2026-12n': () => {          // thêm nốt các quán review TikTok còn lại (A Tông, Đài Trung, Nhật Nguyệt Đàm)
+      const have = new Set((t.ideas || []).map(s => s.name));
+      S.ideas.filter(s => /^Review TikTok\./.test(s.note || '') && !have.has(s.name)).forEach(s => t.ideas.push(clone(s)));
+      return 'taiwan-plan-sheet-2026-12o';
+    },
   };
   let changed = false;
   while (steps[t.dataVersion]) { t.dataVersion = steps[t.dataVersion](); changed = true; }

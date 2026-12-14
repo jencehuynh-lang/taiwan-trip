@@ -30,7 +30,7 @@ window.CITIES = {
 
 window.SAMPLE_TRIP = {
  "version": 2,
- "dataVersion": "taiwan-plan-sheet-2026-12n",
+ "dataVersion": "taiwan-plan-sheet-2026-12o",
  "name": "Đài Loan 23–28/12",
  "startDate": "2026-12-23",
  "rate": 830,
@@ -2550,6 +2550,114 @@ window.SAMPLE_TRIP = {
    "cost": 100,
    "dur": 30,
    "note": "Review TikTok. Khoai tây chiên lắc bột vị (phô mai, chua cay, BBQ), thương hiệu Philippines. Vị trí gần đúng."
+  },
+  {
+   "name": "Mì tuyến A Tông (Tây Môn Đình)",
+   "en": "Ay-Chung Flour-Rice Noodle",
+   "zh": "阿宗麵線",
+   "cat": "snack",
+   "city": "Taipei",
+   "lat": 25.0436,
+   "lng": 121.5076,
+   "cost": 75,
+   "dur": 30,
+   "note": "Review TikTok. Mì tuyến lòng heo, đứng ăn tại chỗ, 7/10. Lưu ý: lòng heo kho và nước dùng có cá bào (柴魚), không hợp gu Ngọc. Đã có mì tuyến Lạc Nghiệp trong lịch 24/12."
+  },
+  {
+   "name": "Bánh bao thịt Ngũ Thị (Đài Trung)",
+   "en": "Wu Shi Rou Bao – Taichung",
+   "zh": "五市肉包",
+   "cat": "snack",
+   "city": "Taichung",
+   "lat": null,
+   "lng": null,
+   "cost": 30,
+   "dur": 30,
+   "note": "Review TikTok. Bánh bao thịt to, review khen hết lời. Ở Đài Trung, ngoài lộ trình chuyến này. Tra Google Maps \"五市肉包\"."
+  },
+  {
+   "name": "Takoyaki Nhật Thuyền (Phùng Giáp)",
+   "en": "JapanBoat Takoyaki – Fengjia",
+   "zh": "日船章魚小丸子 總本舖",
+   "cat": "snack",
+   "city": "Taichung",
+   "lat": 24.1756,
+   "lng": 120.6455,
+   "cost": 70,
+   "dur": 30,
+   "note": "Review TikTok. Takoyaki bạch tuộc, sốt mayo, 7/10. Có cá bào rắc trên: dặn 不要柴魚 (không cá bào). Chợ đêm Phùng Giáp, Đài Trung, ngoài lộ trình chuyến này."
+  },
+  {
+   "name": "Bít tết Xích Quỷ (Phùng Giáp)",
+   "en": "Akaoni Steak – Fengjia",
+   "zh": "赤鬼炙燒牛排 逢甲本舖",
+   "cat": "food",
+   "city": "Taichung",
+   "lat": 24.1758,
+   "lng": 120.6457,
+   "cost": 300,
+   "dur": 30,
+   "note": "Review TikTok. Set bít tết kèm cơm, bánh mì, súp, giá bình dân, 8/10. Ngay cạnh Takoyaki Nhật Thuyền. Đài Trung, ngoài lộ trình chuyến này."
+  },
+  {
+   "name": "KFC Đài Trung",
+   "en": "KFC – Taichung",
+   "zh": "肯德基 台中",
+   "cat": "food",
+   "city": "Taichung",
+   "lat": null,
+   "lng": null,
+   "cost": 200,
+   "dur": 30,
+   "note": "Review TikTok. Gà rán + khoai, 8/10, không có cơm và nước sốt như ở Việt Nam/Philippines. Chuỗi có ở khắp nơi, không cần đi Đài Trung mới ăn."
+  },
+  {
+   "name": "Xuân Thủy Đường gốc (Đài Trung)",
+   "en": "Chun Shui Tang – Taichung (original)",
+   "zh": "春水堂 台中",
+   "cat": "tea",
+   "city": "Taichung",
+   "lat": 24.1497,
+   "lng": 120.6771,
+   "cost": 250,
+   "dur": 30,
+   "note": "Review TikTok. Nơi ra đời trà sữa trân châu. Gọi hoành thánh sốt cay, gà chiên kiểu Đài, trà sữa trân châu, review \"10000/10\". Vị trí gần đúng. Ở Đài Bắc cũng có chi nhánh Xuân Thủy Đường."
+  },
+  {
+   "name": "Kem tươi phố cổ Ita Thao (Nhật Nguyệt Đàm)",
+   "en": "Ita Thao soft serve – Sun Moon Lake",
+   "zh": "伊達邵老街 霜淇淋",
+   "cat": "snack",
+   "city": "Sun Moon Lake",
+   "lat": 23.8511,
+   "lng": 120.934,
+   "cost": 70,
+   "dur": 30,
+   "note": "Review TikTok. Kem tươi NT$70/cây, nhiều vị (cookies & cream 9/10, matcha đậu đỏ, xoài). Nhật Nguyệt Đàm, ngoài lộ trình chuyến này."
+  },
+  {
+   "name": "Cơm Kim Toản (Ita Thao)",
+   "en": "Jin Zuan Lu Rou Fan – Ita Thao",
+   "zh": "金鑽魯肉飯 伊達邵",
+   "cat": "food",
+   "city": "Sun Moon Lake",
+   "lat": 23.8514,
+   "lng": 120.9344,
+   "cost": 100,
+   "dur": 30,
+   "note": "Review TikTok. Cơm sườn chiên giòn, cơm đùi gà chiên kèm rau, 6/10. Món tên quán là cơm thịt kho (魯肉飯) nên chọn món chiên. Nhật Nguyệt Đàm, ngoài lộ trình chuyến này."
+  },
+  {
+   "name": "Cánh gà nhồi cơm Lộc Tư Ngạn (Ita Thao)",
+   "en": "Lusihan – Ita Thao",
+   "zh": "麓司岸 伊達邵",
+   "cat": "snack",
+   "city": "Sun Moon Lake",
+   "lat": 23.8512,
+   "lng": 120.9338,
+   "cost": 80,
+   "dur": 30,
+   "note": "Review TikTok. Cánh gà nhồi xôi, tôm tempura, 7/10 \"chắc không hợp lắm\". Nhật Nguyệt Đàm, ngoài lộ trình chuyến này."
   }
  ],
  "budget": [
