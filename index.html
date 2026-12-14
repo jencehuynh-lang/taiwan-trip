@@ -298,6 +298,21 @@
         <label>1 TWD = ? VND<input id="s-rate" type="number" min="1" step="1"></label>
       </div>
       <label>Ngân sách mục tiêu / người (VND)<input id="s-target" type="number" min="0" step="100000"></label>
+      <h4>Đồng bộ với bạn đi cùng</h4>
+      <div id="syncOff">
+        <p class="muted small">Dán link Google Apps Script để 2 máy dùng chung một lịch trình. Ai sửa gì máy kia cũng thấy.</p>
+        <input id="syncUrl" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec">
+        <div class="row wrap-row"><button type="button" class="btn ghost" data-action="sync-connect">Kết nối</button></div>
+      </div>
+      <div id="syncOn" hidden>
+        <p class="small"><b>Đang đồng bộ.</b> <span id="syncStatus" class="muted"></span></p>
+        <div class="row wrap-row">
+          <button type="button" class="btn ghost" data-action="sync-invite">Copy link mời</button>
+          <button type="button" class="btn ghost" data-action="sync-now">Đồng bộ ngay</button>
+          <span class="spacer"></span>
+          <button type="button" class="btn danger ghost" data-action="sync-off">Tắt</button>
+        </div>
+      </div>
       <h4>Sao lưu / chuyển máy</h4>
       <p class="muted small">Dữ liệu lưu trong trình duyệt của máy này. Xuất file để gửi sang điện thoại/laptop khác hoặc cho bạn đi cùng.</p>
       <div class="row wrap-row">

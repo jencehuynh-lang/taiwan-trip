@@ -2,6 +2,17 @@
 'use strict';
 
 const KEY = 'tw-trip-v1';
+// Đồng bộ 2 máy qua Google Apps Script: {url, rev, dirty}. Link nằm trên máy, không nằm trong code.
+const SYNC_KEY = KEY + '-sync';
+const SYNC_RE = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/;
+let sync = {}, syncLast = null, syncBusy = false, pushTimer = null;
+try { sync = JSON.parse(localStorage.getItem(SYNC_KEY) || '{}'); } catch (e) {}
+(() => { // mở link mời dạng ...#sync=<url> là tự kết nối
+  const m = location.hash.match(/sync=([^&]+)/); if (!m) return;
+  const u = decodeURIComponent(m[1]);
+  if (SYNC_RE.test(u) && u !== sync.url) { sync = { url: u, rev: 0, dirty: false, fresh: true }; try { localStorage.setItem(SYNC_KEY, JSON.stringify(sync)); } catch (e) {} }
+  history.replaceState(null, '', location.pathname + location.search);
+})();
 const CATS = window.CATS, CITIES = window.CITIES, CLIMATE = window.CLIMATE;
 const MODES = {
   auto:  { label: 'Tự động' },
@@ -172,7 +183,69 @@ if (ui.day >= trip.days.length) ui.day = 0;
 save(); // ghi lại ngay nếu vừa nạp/cập nhật dữ liệu
 
 function save() {
-  try { localStorage.setItem(KEY, JSON.stringify(trip)); localStorage.setItem(KEY + '-ui', JSON.stringify({ view: ui.view, day: ui.day, cat: ui.cat, city: ui.city })); } catch (e) {}
+  const s = JSON.stringify(trip);
+  try { localStorage.setItem(KEY, s); localStorage.setItem(KEY + '-ui', JSON.stringify({ view: ui.view, day: ui.day, cat: ui.cat, city: ui.city })); } catch (e) {}
+  if (sync.url && !sync.fresh && syncLast !== null && s !== syncLast) { sync.dirty = true; saveSync(); schedulePush(); }
+}
+
+// ---------- Sync ----------
+function saveSync() { try { localStorage.setItem(SYNC_KEY, JSON.stringify(sync)); } catch (e) {} }
+function syncStatus(txt) { sync.status = txt; const el = document.getElementById('syncStatus'); if (el) el.textContent = txt; }
+function schedulePush() { clearTimeout(pushTimer); pushTimer = setTimeout(push, 1500); }
+function adopt(j) {
+  const t = j.trip;
+  const migrated = t.dataVersion !== window.SAMPLE_TRIP.dataVersion && migrate(t);
+  trip = normalize(t); if (ui.day >= trip.days.length) ui.day = 0;
+  syncLast = JSON.stringify(trip); sync.rev = j.rev; sync.dirty = false; delete sync.fresh; saveSync();
+  try { localStorage.setItem(KEY, syncLast); } catch (e) {}
+  render();
+  if (migrated) { syncLast = ''; sync.dirty = true; saveSync(); schedulePush(); } // bản trên mạng cũ hơn app: cập nhật rồi đẩy lên
+}
+async function pull(force) {
+  if (!sync.url || syncBusy) return;
+  if (!force && document.querySelector('dialog[open]')) return; // đang sửa dở thì để sau
+  syncBusy = true;
+  try {
+    const j = await (await fetch(sync.url + '?t=' + Date.now())).json();
+    syncBusy = false;
+    if (!j.trip) { // trên mạng chưa có gì: máy này là bản gốc
+      delete sync.fresh; syncLast = ''; sync.dirty = true; saveSync(); return push();
+    }
+    if (j.rev > (sync.rev || 0) || sync.fresh) {
+      if (sync.dirty && !sync.fresh) toast('Máy kia vừa sửa, đã tải bản mới nhất. Kiểm tra lại chỗ mày mới sửa.');
+      else if (sync.fresh) toast('Đã kết nối, đang dùng chung lịch trình');
+      adopt(j);
+    } else if (sync.dirty) return push();
+    else syncLast = JSON.stringify(trip);
+    syncStatus('Đã đồng bộ · ' + new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }));
+  } catch (e) { syncBusy = false; syncStatus('Mất mạng, sẽ đồng bộ lại khi có mạng'); }
+}
+async function push() {
+  if (!sync.url) return;
+  if (syncBusy) return schedulePush();
+  syncBusy = true;
+  const body = JSON.stringify(trip);
+  try {
+    const r = await fetch(sync.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ baseRev: sync.rev || 0, trip: JSON.parse(body) }) });
+    const j = await r.json();
+    syncBusy = false;
+    if (j.ok) {
+      sync.rev = j.rev; syncLast = body; sync.dirty = JSON.stringify(trip) !== body; saveSync();
+      if (sync.dirty) schedulePush();
+      syncStatus('Đã đồng bộ · ' + new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }));
+    } else if (j.conflict) { adopt(j); toast('Máy kia vừa sửa cùng lúc, đã tải bản mới nhất. Kiểm tra lại chỗ mày mới sửa.'); }
+    else syncStatus('Lỗi đồng bộ: ' + (j.error || 'không rõ'));
+  } catch (e) { syncBusy = false; syncStatus('Mất mạng, sẽ đồng bộ lại khi có mạng'); }
+}
+function connectSync(url) {
+  url = (url || '').trim();
+  if (!SYNC_RE.test(url)) { const m = $('#s-msg'); m.textContent = 'Link đồng bộ phải có dạng https://script.google.com/macros/s/…/exec'; m.hidden = false; return; }
+  sync = { url, rev: 0, dirty: false, fresh: true }; saveSync(); renderSyncBox(); syncStatus('Đang kết nối…'); pull(true);
+}
+function renderSyncBox() {
+  const on = !!sync.url;
+  $('#syncOff').hidden = on; $('#syncOn').hidden = !on;
+  $('#syncStatus').textContent = sync.status || (on ? 'Đang kết nối…' : '');
 }
 function commit() { save(); render(); }
 
@@ -891,7 +964,7 @@ function saveStop(e) {
 const setDlg = $('#setDlg');
 function openSettings() {
   $('#s-name').value = trip.name; $('#s-start').value = trip.startDate; $('#s-pax').value = trip.pax; $('#s-rate').value = trip.rate; $('#s-target').value = trip.target || '';
-  $('#importText').value = ''; $('#s-msg').hidden = true; setDlg.showModal();
+  $('#importText').value = ''; $('#s-msg').hidden = true; $('#syncUrl').value = ''; renderSyncBox(); setDlg.showModal();
 }
 function importTrip(txt) {
   try {
@@ -998,6 +1071,13 @@ function onAction(e) {
       navigator.clipboard?.writeText(txt).then(() => toast('Đã copy JSON'), () => { $('#importText').value = txt; $('#importText').select(); toast('Chọn sẵn rồi, bấm Copy'); });
       break; }
     case 'import-text': importTrip($('#importText').value); break;
+    case 'sync-connect': connectSync($('#syncUrl').value); break;
+    case 'sync-now': pull(true); break;
+    case 'sync-invite': {
+      const link = location.origin + location.pathname + '#sync=' + encodeURIComponent(sync.url);
+      navigator.clipboard?.writeText(link).then(() => toast('Đã copy link mời, gửi cho Irene'), () => { $('#syncUrl').value = link; $('#syncUrl').select(); toast('Chọn sẵn rồi, bấm Copy'); });
+      break; }
+    case 'sync-off': sync = {}; syncLast = null; saveSync(); renderSyncBox(); toast('Đã tắt đồng bộ trên máy này'); break;
     case 'reset':
       if (resetArmed) { trip = normalize(clone(window.SAMPLE_TRIP)); ui.day = 0; lastFitDay = -1; resetArmed = false; setDlg.close(); commit(); fetchWeather(); toast('Đã khôi phục lịch mẫu'); }
       else { resetArmed = true; el.textContent = 'Mất hết thay đổi — bấm lần nữa'; setTimeout(() => { resetArmed = false; el.textContent = 'Khôi phục lịch mẫu'; }, 3500); }
@@ -1110,5 +1190,9 @@ try { initMap(); } catch (e) { $('#map').innerHTML = '<p class="empty">Không t�
 render();
 fetchWeather();
 showDuo();
+if (sync.url) { syncStatus(sync.fresh ? 'Đang kết nối…' : 'Đang đồng bộ…'); pull(true); }
+setInterval(() => { if (document.visibilityState === 'visible') pull(); }, 20000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') pull(); });
+window.addEventListener('online', () => pull());
 window.addEventListener('resize', () => map?.invalidateSize());
 })();
