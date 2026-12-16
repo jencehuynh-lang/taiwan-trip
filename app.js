@@ -558,7 +558,7 @@ function renderPlan() {
           ${tile(s)}
           <div class="stop-name">
             ${s.id === nextId ? '<span class="next-badge">Tiếp theo</span>' : ''}
-            <b>${esc(s.name)}</b>
+            <b>${esc(s.name)}${typeof storyOf === 'function' && storyOf(s) ? '<span class="story-dot">story</span>' : ''}</b>
             <span class="sub">${[s.en, s.dur ? dur(+s.dur) : '', +s.cost ? nt(s.cost) : ''].filter(Boolean).map(esc).join(' · ')}</span>
             ${warns ? `<span class="warns">${warns}</span>` : ''}
           </div>
@@ -569,6 +569,7 @@ function renderPlan() {
           ${s.note ? `<p class="stop-note">${esc(s.note)}</p>` : ''}
           ${s.hours ? `<p class="small muted">Giờ mở cửa ${esc(s.hours)}</p>` : ''}
           <div class="detail-actions">
+            ${typeof storyOf === 'function' && storyOf(s) ? `<button class="btn sm story-btn" data-action="story" data-id="${s.id}">📖 Story</button>` : ''}
             ${s.zh ? `<button class="btn sm ghost" data-action="driver" data-day="${ui.day}" data-id="${s.id}">Đưa tài xế</button>` : ''}
             ${prev && hasLoc(prev) && hasLoc(s) ? `<a class="btn sm ghost" href="${gmDir(prev, s, r.leg?.mode)}" target="_blank" rel="noopener">Chỉ đường</a>` : ''}
             <a class="btn sm ghost" href="${gmPlace(s)}" target="_blank" rel="noopener">Bản đồ</a>
@@ -629,7 +630,7 @@ function renderExplore() {
     return `<li class="idea ${open ? 'open' : ''} ${inPlan ? 'in-plan' : ''}">
       <div class="idea-row" data-action="open-idea" data-id="${s.id}" role="button" tabindex="0" aria-expanded="${open}">
         ${tile(s, 44)}
-        <div class="idea-name"><b>${esc(s.name)}</b><span class="sub">${[s.en, city, +s.cost ? nt(s.cost) : ''].filter(Boolean).map(esc).join(' · ')}</span>${planLine}</div>
+        <div class="idea-name"><b>${esc(s.name)}${typeof storyOf === 'function' && storyOf(s) ? '<span class="story-dot">story</span>' : ''}</b><span class="sub">${[s.en, city, +s.cost ? nt(s.cost) : ''].filter(Boolean).map(esc).join(' · ')}</span>${planLine}</div>
         ${action}
       </div>
       ${open ? `<div class="idea-detail">
@@ -637,6 +638,7 @@ function renderExplore() {
         ${s.note ? `<p class="stop-note">${esc(s.note)}</p>` : ''}
         ${s.hours ? `<p class="small muted">Giờ mở cửa ${esc(s.hours)}</p>` : ''}
         <div class="detail-actions">
+          ${typeof storyOf === 'function' && storyOf(s) ? `<button class="btn sm story-btn" data-action="story" data-id="${s.id}">📖 Story</button>` : ''}
           ${inPlan ? `<button class="btn sm" data-action="goto" data-day="${k}" data-id="${s.id}">Xem trong lịch N${k + 1}</button>` : ''}
           <a class="btn sm ghost" href="${gmPlace(s)}" target="_blank" rel="noopener">Bản đồ</a>
           <button class="btn sm ghost" data-action="edit" data-day="${inPlan ? k : 'idea'}" data-id="${s.id}">Sửa</button>
@@ -1007,6 +1009,12 @@ function onAction(e) {
       else toast('Cần ≥ 4 điểm có vị trí để tối ưu');
       break;
     case 'fit': lastFitDay = -1; renderMap(true); break;
+    case 'story': {
+      const s = [...trip.ideas, ...trip.days.flatMap(d => d.stops)].find(x => x.id === id), st = storyOf(s); if (!st) break;
+      $('#storyTitle').textContent = st.t;
+      $('#storyBody').innerHTML = (s.zh ? `<p class="zh">${esc(s.zh)}</p>` : '') + st.p.map(x => `<p>${esc(x)}</p>`).join('') +
+        (st.look && st.look.length ? `<h4>Để ý khi tới</h4><ul>${st.look.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '');
+      $('#storyBody').scrollTop = 0; $('#storyDlg').showModal(); break; }
     case 'driver': {
       const s = findStop(+el.dataset.day, id).s; $('#driverZh').textContent = s.zh; $('#driverVi').textContent = [s.en, s.name].filter(Boolean).join(' · '); $('#driverDlg').showModal(); break; }
     case 'cat': ui.cat = el.dataset.cat; save(); renderExplore(); break;

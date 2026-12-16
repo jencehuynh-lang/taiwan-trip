@@ -605,3 +605,14 @@ dialog.driver { width: 100%; max-width: 520px; }
 .plan-badge.done { background: var(--surface-2); color: var(--muted); }
 .plan-line { display: block; margin-top: 3px; font-size: .74rem; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
 .plan-line.done { color: var(--muted); font-weight: 600; }
+
+/* Story */
+dialog.story { overflow: hidden; }
+dialog.story[open] { display: grid; grid-template-rows: auto 1fr; }
+.story-body { overflow-y: auto; padding: 4px 20px 24px; display: grid; gap: 12px; }
+.story-body .zh { font-family: var(--font-zh); color: var(--muted); margin: 0; }
+.story-body p { margin: 0; line-height: 1.6; font-size: .95rem; }
+.story-body h4 { margin: 6px 0 0; font-size: .9rem; }
+.story-body ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: .92rem; line-height: 1.5; }
+.btn.story-btn { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.story-dot { display: inline-block; font-size: .7rem; font-weight: 700; padding: 1px 7px; border-radius: 99px; background: var(--line); color: var(--ink); margin-left: 6px; vertical-align: 2px; }
