@@ -46,6 +46,12 @@ const STORIES = [
         'Cổng vào là miếu Từ Hựu (慈祐宮) thờ Mẹ Tổ, xây từ năm 1753 (không cần vào, đứng ngoài ngắm mái).'],
     look: ['Bánh tiêu nướng lò đất Phúc Châu (福州世祖胡椒餅) ngay đầu chợ: hàng dài nhưng đi nhanh.', 'Ra cuối chợ là cầu Cầu Vồng đỏ bắc qua sông, đèn rất đẹp.'] },
 
+  { id: '', z: '大安森林公園', t: 'Công viên rừng Đại An & nhà thờ Thánh Gia',
+    p: ['Thời Nhật, khu đất này đã được quy hoạch làm công viên số 7 nhưng chưa bao giờ xây. Sau năm 1949 lính và dân di cư dựng nhà tạm kín cả khu, thành xóm lao động lớn giữa Đài Bắc.',
+        'Đầu thập niên 1990 thành phố giải toả, công viên mở năm 1994, rộng khoảng 26 ha, được gọi là "lá phổi xanh của Đài Bắc", kiểu Central Park thu nhỏ.',
+        'Mỗi mùa Giáng sinh thành phố tổ chức "Giáng sinh yêu thương" (臺北耶誕愛無限) ở đây: đèn trang trí trong công viên và cả sảnh ga MRT Daan Park, cùng nhà thờ và các hội đoàn Thiên Chúa giáo.',
+        'Nhà thờ Thánh Gia (天主教聖家堂) đối diện công viên là một trong những nhà thờ Công giáo lớn của Đài Bắc, xây từ thập niên 1950. Mùa Giáng sinh nhà thờ dựng hang đá kể chuyện Chúa giáng sinh.'],
+    look: ['Hang đá Giáng sinh trước nhà thờ Thánh Gia.', 'Sảnh ga MRT Daan Park (lòng ga lộ thiên, có cây xanh) cũng trang trí đèn.', 'Đêm 24 có người đi lễ, đứng xem từ ngoài và giữ trật tự.'] },
   // ---------- N3 ----------
   { id: '6srsu01k', z: '安平', t: 'An Bình: pháo đài Zeelandia, Nhà cây, phố cổ',
     p: ['Năm 1624, Công ty Đông Ấn Hà Lan chiếm vùng này và xây pháo đài Zeelandia, căn cứ để buôn bán với Trung Quốc và Nhật. Năm 1662, Trịnh Thành Công (鄭成功) vây pháo đài 9 tháng, đuổi người Hà Lan đi, rồi đổi tên thành An Bình theo tên quê ông ở Phúc Kiến.',
