@@ -52,6 +52,11 @@ const STORIES = [
         'Mỗi mùa Giáng sinh thành phố tổ chức "Giáng sinh yêu thương" (臺北耶誕愛無限) ở đây: đèn trang trí trong công viên và cả sảnh ga MRT Daan Park, cùng nhà thờ và các hội đoàn Thiên Chúa giáo.',
         'Nhà thờ Thánh Gia (天主教聖家堂) đối diện công viên là một trong những nhà thờ Công giáo lớn của Đài Bắc, xây từ thập niên 1950. Mùa Giáng sinh nhà thờ dựng hang đá kể chuyện Chúa giáng sinh.'],
     look: ['Hang đá Giáng sinh trước nhà thờ Thánh Gia.', 'Sảnh ga MRT Daan Park (lòng ga lộ thiên, có cây xanh) cũng trang trí đèn.', 'Đêm 24 có người đi lễ, đứng xem từ ngoài và giữ trật tự.'] },
+  { id: '', z: '自來水園區', t: 'Khu vườn nước máy Đài Bắc (Công Quán)',
+    p: ['Đây là nơi Đài Bắc có nước máy lần đầu tiên. Thời Nhật, sau nhiều trận dịch bệnh do nước bẩn, chính quyền xây nhà máy bơm lấy nước sông Tân Điếm, hoàn thành năm 1908.',
+        'Nhà bơm cũ (水源地唧筒室) xây theo kiểu Baroque, có hàng cột tròn ôm thành vòng cung và mái vòm, nay là di tích cấp quốc gia và Bảo tàng Nước máy. Toà nhà trắng này hay được chụp ảnh cưới vì trông như một cung điện châu Âu.',
+        'Phía sau là khu vui chơi nước và đường mòn lên đồi nhỏ có hồ chứa nước cũ. Mỗi tháng 12 khu vườn làm "Lễ hội Giáng sinh Công Quán" với đèn trang trí và vườn hoa.'],
+    look: ['Hàng cột trắng hình vòng cung của nhà bơm cũ: lên đèn buổi tối rất giống cung điện.', 'Ngay ngoài cổng là chợ đêm Công Quán và Đại học Quốc lập Đài Loan.'] },
   // ---------- N3 ----------
   { id: '6srsu01k', z: '安平', t: 'An Bình: pháo đài Zeelandia, Nhà cây, phố cổ',
     p: ['Năm 1624, Công ty Đông Ấn Hà Lan chiếm vùng này và xây pháo đài Zeelandia, căn cứ để buôn bán với Trung Quốc và Nhật. Năm 1662, Trịnh Thành Công (鄭成功) vây pháo đài 9 tháng, đuổi người Hà Lan đi, rồi đổi tên thành An Bình theo tên quê ông ở Phúc Kiến.',
