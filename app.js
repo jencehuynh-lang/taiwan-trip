@@ -1197,7 +1197,7 @@ document.getElementById('duoPop').addEventListener('click', (e) => { if (e.targe
 try { initMap(); } catch (e) { $('#map').innerHTML = '<p class="empty">Không tải được bản đồ (cần mạng).</p>'; }
 render();
 fetchWeather();
-showDuo();
+// showDuo(); // tắt pop up ảnh theo yêu cầu
 if (sync.url) { syncStatus(sync.fresh ? 'Đang kết nối…' : 'Đang đồng bộ…'); pull(true); }
 setInterval(() => { if (document.visibilityState === 'visible') pull(); }, 20000);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') pull(); });
